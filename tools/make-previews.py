@@ -7,6 +7,9 @@ pages their no-link state ("This page is for ... winners", no countdown, no cale
 writes copies with sample parameters and a distinct <title>. The thank-you preview shows the booked state; the
 interview preview gets sample entry data in sessionStorage (key gw_entry) and shows its calendar placeholder, because
 the repo pages carry no booking link. The files in funnel/ are never changed.
+Pages 01 and 04 have their YouTube iframe replaced with the text "The video plays on the live page.", because
+a claude.ai artifact cannot embed other sites. The landing page (01) is also copied, with its own title kept and no sample
+parameters.
 
 Usage:  python3 tools/make-previews.py OUTPUT_DIR [--src DIR]
   --src   read the pages from another folder (default: funnel/ at the repo root)
@@ -24,6 +27,7 @@ ENTRY = ('{"first":"Dana","last":"Reynolds","email":"dana@example.com","phone":"
 SEED = ("<script>try{if(!sessionStorage.getItem('gw_entry'))sessionStorage.setItem('gw_entry',"
         + repr(ENTRY) + ")}catch(e){}</script>\n")
 PAGES = [
+    ('01-giveaway-ghl.html', 'landing-page-preview.html', None, None),
     ('04-referral-ghl.html', 'referral-page-preview.html', 'Giveaway Referral Page',
      "'?ref=MIKSMI1234&from=Mike&co=Summit%20Roofing'"),
     ('02-thankyou-ghl.html', 'thank-you-page-preview.html', 'Giveaway Thank-You Page', "'?c=DANREY0142&booked=1'"),
@@ -55,14 +59,18 @@ def main():
             sys.exit(f'{src}: not found in {src_dir}')
         with open(path, encoding='utf-8') as fh:
             page = fh.read()
-        reads = page.count('new URLSearchParams(location.search)')
-        if not reads:
-            sys.exit(f'{src}: no "new URLSearchParams(location.search)" to patch')
-        page = page.replace('new URLSearchParams(location.search)',
-                            f'new URLSearchParams(location.search || {demo})')
-        page, swapped = re.subn(r'<title>.*?</title>', f'<title>{title}</title>', page, count=1)
-        if swapped != 1:
-            sys.exit(f'{src}: no <title> found')
+        if demo:
+            reads = page.count('new URLSearchParams(location.search)')
+            if not reads:
+                sys.exit(f'{src}: no "new URLSearchParams(location.search)" to patch')
+            page = page.replace('new URLSearchParams(location.search)',
+                                f'new URLSearchParams(location.search || {demo})')
+        if title:
+            page, swapped = re.subn(r'<title>.*?</title>', f'<title>{title}</title>', page, count=1)
+            if swapped != 1:
+                sys.exit(f'{src}: no <title> found')
+        page = re.sub(r'(<div class="video" id="video">).*?(</div>)',
+                      lambda m: m.group(1) + 'The video plays on the live page.' + m.group(2), page, count=1, flags=re.S)
         if src in SEEDED:
             page = SEED + page
         with open(os.path.join(out, dst), 'w', encoding='utf-8') as fh:
