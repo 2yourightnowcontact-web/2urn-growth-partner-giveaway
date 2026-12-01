@@ -265,7 +265,7 @@ Ready to sell means: the rules reviewed, the funnel live in GHL, the VSL shot, a
 - [ ] Run the test on an iPhone, in Safari and the Instagram and Facebook apps (apply, land on /interview with the calendar prefilled, book, land on /entered with the code and the booked state; the not-now link; /interview with no code; referral page; nomination; /claim-second; /claim-third; the page script still runs after the paste) and delete the test contacts
 - [ ] Write the setter job post and interview scorecard
 - [ ] Send Josh the VSL and ad scripts for feedback before the shoot
-- [ ] Camron shoots the 2URN VSL v8, the five-minute VSL (about 5:30, thirteen beats), and the hook variants [DECIDE: reshoot date] (one person, one phone, selfie style, two locations); Shabi edits the full video, the two-minute cut and the ad cuts
+- [ ] Camron shoots the 2URN VSL v8, the five-minute VSL (about 5:29, thirteen beats), and the hook variants [DECIDE: reshoot date] (one person, one phone, selfie style, two locations); Shabi edits the full video, the two-minute cut and the ad cuts
 - [ ] Zoe and Camron produce the ad set: 3 owner-on-camera cuts, 2 graphic ads, 1 Santa-on-the-roof bit
 - [ ] Josh (Hydra) drafts the application and official rules; merge with our rules draft (all three places picked by our panel); attorney review
 
