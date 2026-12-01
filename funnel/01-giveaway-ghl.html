@@ -170,6 +170,14 @@ body { background:#fff; }
 .st p{font-size:.93rem;color:var(--muted)}
 .final{text-align:center}
 .final .cta{max-width:420px;margin:22px auto 0;display:block}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.pf{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);min-width:0}
+.pf-k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pf-n{font-size:clamp(3rem,9vw,4.6rem);font-weight:900;letter-spacing:-.05em;line-height:1;margin:10px 0 8px;color:var(--ink)}
+.pf-h{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance}
+.pf p{font-size:.95rem;color:var(--muted);margin:8px 0 0}
+.pf p b{color:var(--ink);font-weight:800}
+.gw .pf-d{font-size:.8rem;color:var(--muted);margin:14px 0 0}
 .foot{font-size:12px;color:var(--muted);padding-block:24px 40px;line-height:1.55;border-top:1px solid var(--line)}
 .foot a{color:var(--ink);text-decoration:underline}
 
@@ -317,6 +325,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </div></div>
 <div class="mcta" id="mcta"><button type="button" onclick="var f=document.getElementById('first');gwScroll('entry','start');try{f.focus({preventScroll:true})}catch(e){f.focus()}">Apply now &middot; 30 seconds</button></div>
+
+<div class="band sec proof" id="proof" style="background:var(--paper-2)"><div class="in">
+  <h2>Roofers who <em>did it</em></h2>
+  <div class="pf-grid">
+    <div class="pf">
+      <div class="pf-k">Valor Roofing</div>
+      <div class="pf-n">$1.1M</div>
+      <div class="pf-h">from their first $36,000 in ad spend with us</div>
+      <p>A <b>32X return</b> on marketing services in their first year in business.</p>
+    </div>
+    <div class="pf">
+      <div class="pf-k">Tanners Roofing</div>
+      <div class="pf-n">1,000+</div>
+      <div class="pf-h">exclusive leads this year, without a single door knocker</div>
+      <p>From a <b>digital door-knocking pitch</b> on this exact system.</p>
+    </div>
+  </div>
+  <p class="pf-d">Results from these clients. Yours will differ.</p>
+</div></div>
 
 <div class="band sec"><div class="in">
   <h2>Why we're giving away <em>90 days</em></h2>
