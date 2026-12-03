@@ -1,6 +1,6 @@
 # Giveaway Email + SMS Sequence
 
-Sender: Camron (email) / 2URN (SMS). All sends come from the GHL workflows (A "Giveaway Entry", B "Second Place", C "Grand Prize", G "Third Place", see GHL-SETUP.md). Merge fields used: `{{contact.first_name}}`, `{{contact.referral_link}}`, `{{contact.interview_link}}`, `{{contact.claim_link}}`, `{{contact.claim3_link}}`, `{{contact.claim_deadline}}`. They are GHL standard and custom fields (see GHL-SETUP.md). `{{contact.interview_link}}` opens the booking page, `https://2urnagency.com/interview?c={{contact.referral_code}}` (the code only: no name, email or phone in the link). Entries close and winners are notified Dec 11, 2026, 7:00 PM CT; change every mention if GHL_CONFIG.announcementAt changes. The public announcement (video, banner, socials) is posted only after the grand prize winner has accepted and signed the publicity and case-study release.
+Sender: Camron (email) / 2URN (SMS). All sends come from the GHL workflows (A "Giveaway Entry", A3 "Entry texts", N1 "Nurture", B "Second Place", C "Grand Prize", G "Third Place", see GHL-SETUP.md). Merge fields used: `{{contact.first_name}}`, `{{contact.referral_link}}`, `{{contact.interview_link}}`, `{{contact.claim_link}}`, `{{contact.claim3_link}}`, `{{contact.claim_deadline}}`. They are GHL standard and custom fields (see GHL-SETUP.md). `{{contact.interview_link}}` opens the booking page, `https://2urnagency.com/interview?c={{contact.referral_code}}` (the code only: no name, email or phone in the link). Entries close and winners are notified Dec 11, 2026, 7:00 PM CT; change every mention if GHL_CONFIG.announcementAt changes. The public announcement (video, banner, socials) is posted only after the grand prize winner has accepted and signed the publicity and case-study release.
 
 The program is 2URN Growth Partner: $3,000 per month, 90-day minimum, client funds ad spend ($200 to $1,000 a day, paid to Meta). There are three prizes.
 
@@ -20,7 +20,7 @@ Public wording:
 - Never offer extra entries.
 - No em dashes or en dashes. No exclamation marks.
 
-Who gets this: every entrant. Most entrants book their interview on the booking page (`/interview`) right after the form, so every message with a booking line has a booked variant without it (workflow A If/Else on the tag `interview-booked`). There is no form-level disqualification and no revenue minimum. A contact tagged `not-a-fit` after the setter call or interview (not a fit for Growth Partner: will not be on camera, or cannot fund $100 a day in ad spend) stops getting the interview reminders and is out of the grand prize and second place, but stays eligible for third place and gets the third-place messages if they are tagged `third-place` (see GHL-SETUP.md, workflows E and G). A not-a-fit contact is not put on Do Not Disturb.
+Who gets this: every entrant. Most entrants book their interview on the booking page (`/interview`) right after the form, so every message with a booking line has a booked variant without it (workflow A If/Else on the tag `interview-booked`). There is no form-level disqualification and no revenue minimum. A contact tagged `not-a-fit` after the setter call or interview (not a fit for Growth Partner: will not be on camera, or cannot fund $100 a day in ad spend) stops getting the interview reminders and is out of the grand prize and second place, but stays eligible for third place and gets the third-place messages if they are tagged `third-place` (see GHL-SETUP.md, workflows E and G). A not-a-fit contact is not put on Do Not Disturb. An entrant who does not fit the giveaway (for example, not a roofing company) is moved to the pipeline stage DQ, and workflow Q1 then removes them from A3, A5, N1, S1 and A2, so no further automated message goes out. Q1 sends nothing itself.
 
 Rules: one SMS a day at most per contact, counting workflow texts and setter texts together. The first SMS carries no opt-out line of our own: GoHighLevel adds one itself to a contact's first text ("Say STOP if you want us to leave you alone."), seen in the Nov 25 live test. Keep every SMS as short as it can be, under 160 characters where possible, and keep "2URN:" as the prefix. Never offer extra entries.
 
@@ -37,12 +37,15 @@ Workflow A picks one SMS with an If/Else on the tag `interview-booked`, 5 minute
 - The links are written out with the referral code (`{{contact.referral_code}}`), so the `referral_link` and `interview_link` fields are not needed for these texts.
 - Texts go out only 10:00 AM to 6:45 PM Central, Monday to Saturday (8 AM Pacific to 7:45 PM Eastern; no Sunday texts). A text due outside that window waits for it. Alaska and Hawaii numbers are not texted automatically; Camron gets a notification instead.
 - No text to a mail-in entrant, to a contact with no consent text or no referral code, or after entries close. From Dec 10 only the two pinned texts go out.
-- Reworded Nov 25 on Camron's notes: the entry text goes 5 minutes after entry (was 10); the next-day text says the grand prize and second place are picked only from roofers who do the interview; the Day 2 text is the "digital door knocking" idea with the booking link (it goes to everyone, so the booking line is a question); the Day 3 text says a one-on-one interview is required to be considered for the grand prize or second place. Camron's notes said "added to the drawing"; the texts say "our panel picks" instead, because the giveaway is judged and the kit never calls it a drawing.
+- Reworded Nov 25 on Camron's notes: the entry text goes 5 minutes after entry (was 10); the next-day text says the grand prize and second place are picked only from roofers who do the interview; the Day 2 text is the "digital door knocking" idea (reworded Dec 3: the booking question and link were removed, so a booked person is never asked to book); the Day 3 text says a one-on-one interview is required to be considered for the grand prize or second place. Camron's notes said "added to the drawing"; the texts say "our panel picks" instead, because the giveaway is judged and the kit never calls it a drawing.
 - The texts are built in their own workflow, `Giveaway A3: Entry texts (SMS)`, triggered by the tag `giveaway-entrant` being added, so the intake workflow A is not touched. A reply from the contact ends the sequence for them.
 - Nov 25, 2026: win date moved from Dec 5 to Dec 11 (Camron).
+- Dec 3, 2026: two A3 texts reworded in GoHighLevel (the booked entry text and the Day 2 text, below). Day 1 and Day 3 still skip booked contacts; Day 4 has no booking ask.
 
 **SMS, booked** (tag `interview-booked`)
-> 2URN: You're entered and your 20-min interview is booked. Refer a roofer in another market. If they win the grand prize, you win it too: https://2urnagency.com/refer?ref={{contact.referral_code}}
+> 2URN: You're in the Growth Partner giveaway. Refer a roofer in another market. If they win the grand prize, you win it too: https://2urnagency.com/refer?ref={{contact.referral_code}}
+
+It no longer repeats that the interview is booked, because the S1 confirmation already says so.
 
 **SMS, not booked**
 > 2URN: You're entered in the Growth Partner giveaway. Pick your 20-min interview time: https://2urnagency.com/interview?c={{contact.referral_code}}
@@ -101,7 +104,7 @@ Skip if the contact already has an interview booked, or is tagged `not-a-fit`.
 ## Day 2: a real face
 
 **SMS**
-> 2URN: Digital door knocking. We can put your face, or your best rep's, at thousands of local doors a day, on homeowners' phones. Rain or snow. Real video, no AI. Not booked yet? Your interview: https://2urnagency.com/interview?c={{contact.referral_code}}
+> 2URN: Digital door knocking. We can put your face, or your best rep's, at thousands of local doors a day, on homeowners' phones. Rain or snow. Real video, no AI.
 
 **Email.** Subject: Why we won't put an AI avatar in your ad
 > Short one.
@@ -322,6 +325,10 @@ Add the tag `evergreen` at +72h. Do not quote a standard website price in this e
 
 ## Setter call attempts (parallel to the above, see setter-script.md)
 Applicants who did not book on the booking page: workflow A waits 30 minutes after entry, then creates the setter task "Call to book interview: entered, did not book" unless the contact has the tag `interview-booked`. The task is due within 1 hour (entries after 6 PM CT: 9 AM next day). 3 attempts on day 1, 2 on day 2, 1 on day 3. Text once, after the last unanswered call of the day, and only if no workflow SMS went to that contact that day (one SMS a day at most, workflow and setter texts together). Never text nominees. After winners are notified, call second-place winners who have not booked a claim call first, then third-place winners who have not booked the Free Audit + Website Call: 3 attempts on day 1, 2 on day 2, 1 on day 3, all inside the 72-hour claim window. After the window the prize is gone: any later call (weekly, up to 3 weeks) is about the standard program only and never mentions the prize as available. Log outcome in the GHL opportunity stage.
+
+No-booking text nurture (workflow N1, published Dec 3). A 4-day SMS nurture, Day 1 to Day 4, one text a day, for entrants who have not booked. It is entered by the tag `giveaway-nurture`. A first If/Else, "Still not booked?", lets a contact through only when the tags do not include `interview-booked` and do not include `interviewed`; everyone else ends there. The next step removes the contact from A3, so nobody gets both the A3 texts and the N1 texts. A reply stops it, and workflow D removes anyone who books. Texts go out 8 AM to 5 PM account time. On Dec 3 the tag `giveaway-nurture` was bulk-added to entrants who have `giveaway-entrant` and not `interview-booked`. The workflow itself is the source for the N1 wording.
+
+Contacts moved to the pipeline stage DQ (an entrant who does not fit the giveaway, for example, not a roofing company) get no further automated messages: workflow Q1 removes them from A3, A5, N1, S1 and A2. A message a person already scheduled by hand from a conversation is not cancelled by Q1; delete it by hand.
 
 Contacts tagged `not-a-fit` (applied only after the setter call or interview) get no interview calls. They get the third-place call only if our panel picks them for third place on Dec 11 (tag `third-place`).
 
