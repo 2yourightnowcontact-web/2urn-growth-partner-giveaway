@@ -21,7 +21,7 @@ Every applicant is offered a 20-minute interview. Right after the form they pick
 **Internal note (do not put on any public page).** Nov 25, 2026: win date moved from Dec 5 to Dec 11 (Camron). Every build instruction, guard, pinned send and runbook time below is on the new date. The workflows already built in the account (A2, A3, see 'Built in the sub-account') still carry the Dec 4/5 values until they are edited there.
 
 ## 1. Funnel and pages
-The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Name: "2URN | Growth Partner Giveaway | Dec 2026". As of Dec 2, 2026 it has four live steps, named and pathed exactly as below, published on the domain in the Domain paragraph. A fifth step for the Official Rules is being added. The two claim pages are not built in the funnel yet. This repo is public: never write the sub-account id, a funnel id, a page id, a webhook URL or the booking link into any repo file.
+The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Name: "2URN | Growth Partner Giveaway | Dec 2026". As of Dec 2, 2026 it has five live steps, named and pathed exactly as below, published on the domain in the Domain paragraph. The two claim pages are not built in the funnel yet. This repo is public: never write the sub-account id, a funnel id, a page id, a webhook URL or the booking link into any repo file.
 
 | Step name in GoHighLevel | Path | Paste file | Config object |
 |---|---|---|---|
@@ -29,17 +29,17 @@ The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Na
 | 2 Book interview | `/interview` | `06-book-ghl.html` | `window.GW_BOOK` {bookingUrl, thankYouPath, landingPath, announcementAt} |
 | 3 Thank you + referral link | `/entered` | `02-thankyou-ghl.html` | `window.GW_TY` {landingUrl, referUrl, bookPath, announcementAt, nominateWebhook} |
 | 4 Referral landing | `/refer` | `04-referral-ghl.html` | `window.GHL_CONFIG` {webhook, announcementAt, bookPath, defaultAd, landingPath} |
-| 5 Official Rules (being added Dec 2) | `/rules` | `07-rules-ghl.html` | none |
+| 5 Official rules | `/rules` | `07-rules-ghl.html` | none |
 | 6 Claim: second place (not built yet) | `/claim-second` | `03-claim-ghl.html` | `window.GW_CLAIM` {bookingUrl} |
 | 7 Claim: third place (not built yet) | `/claim-third` | `05-claim-third-ghl.html` | `window.GW_CLAIM3` {bookingUrl} |
 
-Live steps today: 1 to 4. Build the claim steps before Dec 11, in the same way, so a winner's claim link opens a real page.
+Live steps today: 1 to 5. Build the claim steps before Dec 11, in the same way, so a winner's claim link opens a real page.
 
 GoHighLevel rejects the step paths `book` and `claim` ("This URL contains a reserved path") and silently renames them (`/book-page`). That is why the booking page is `/interview` and the second-place claim page is `/claim-second`. The file names do not change (03 is still `03-claim-ghl.html`).
 
 The flow: a person applies on `/lead-engine` (or `/refer`), goes straight to `/interview?c=CODE` to pick a time, and when the booking completes the booking page sends them to `/entered?c=CODE&booked=1`, which sells the referral. A "not now" link on `/interview` goes to `/entered?c=CODE`, where a "Pick a time" card brings them back. No calendar redirect is set anywhere: the booking page moves the person on itself.
 
-The Rules page `/rules` is now a step of its own (file `07-rules-ghl.html`, being added on Dec 2), and the pages link to that path. Until the step is published, the link on the other pages has nothing behind it. Privacy and Terms link to the main website's own pages (`https://2urnmarketing.com/privacy` and `https://2urnmarketing.com/terms`), which exist today, so they need no step.
+The Rules page `/rules` is live as a step of its own (file `07-rules-ghl.html`, published Dec 2; `https://2urnagency.com/rules` returns 200 and shows the sponsor line, 2URN LLC with its Clarksville, TN mail-in address). The pages link to that path. It was made by cloning the Referral step, replacing its Custom Code with `07-rules-ghl.html`, publishing, then setting the path. Privacy and Terms link to the main website's own pages (`https://2urnmarketing.com/privacy` and `https://2urnmarketing.com/terms`), which exist today, so they need no step.
 
 **Domain.** The funnel is live on **2urnagency.com** (Camron's call, published Nov 25): `https://2urnagency.com/lead-engine` is the landing page. That domain also serves the 2URN roofing website, which already owns `/thank-you`, so this funnel's thank-you step is `/entered` Until it is, nothing depends on it: every path in a page is origin-relative, and `GW_TY.landingUrl` and `GW_TY.referUrl` stay "" (the page then builds the links from the address it is on). This sheet and the messages keep `https://2urnagency.com` as the working domain.
 
@@ -147,12 +147,12 @@ Tested live on Nov 25: one labeled test lead entered on `/lead-engine` (card at 
 - Known gaps in A3: the tag `not-a-fit` does not exist in the account yet, so the Day 1 and Day 3 texts skip only booked contacts (add `OR Tags Includes not-a-fit` to the two "Skip" branches once the tag exists); Day 1 and Day 3 end with one trailing space after the link. The canvas shape was checked against the plan; each node was not reopened one by one, so do that before publishing.
 - All five giveaway workflows (A, A2, A3, D, F) are in the workflow folder `Growth Partner Giveaway (Dec 2026)`.
 - Tested Nov 25: a labeled test lead that did not book got the setter task for Numair 30 minutes after entry (due 2:55 PM for a 2:25 PM entry), then the test contact was deleted. The six texts were sent once by hand to Camron's own phone from his contact record so he could read them; that was not the workflow running.
-- Before A3 is published: the `/rules` page must exist with a real mail-in address (the form's consent line points to it), the A2P campaign in Phone System must cover marketing texts, and Camron approves the wording.
+- Before A3 is published: the `/rules` page must exist with a real mail-in address (it does as of Dec 2), the A2P campaign in Phone System must cover marketing texts, and Camron approves the wording.
 
 Still NOT built as of Dec 2: the prize workflows B, C, E, G and H, and the two pinned texts. Workflow F still has no opportunity step (a nominee gets a contact, the tag and the note, but no card at Nominated). Everything that exists today is listed in "State as of Dec 2, 2026" below. Build the rest of A and F by adding steps to these two workflows, so the webhook URLs in `live-config.json` stay the same.
 
 ### State as of Dec 2, 2026
-This is what is actually built in the sub-account today. Where it disagrees with an older paragraph above or with the plan in section 4, this list wins. The funnel has four live steps (1 to 4 in section 1). The Official Rules step is being added. The claim steps are not built.
+This is what is actually built in the sub-account today. Where it disagrees with an older paragraph above or with the plan in section 4, this list wins. The funnel has five live steps (1 to 5 in section 1, including `/rules`). The claim steps are not built.
 
 **Landing video.** On `/lead-engine` and `/refer` the video tries to autoplay with sound. If the browser refuses, it falls back to muted autoplay with a "Tap for sound" button, and the sound turns on at the first touch. If autoplay is blocked altogether, the visitor gets a plain player.
 
@@ -166,14 +166,28 @@ This is what is actually built in the sub-account today. Where it disagrees with
 - **F Nomination intake.** Published.
 - **P1 First call made.** Trigger: Call Details, outgoing, any status. The trigger has no tag filter, so the first step is a guard on tag `giveaway-entrant`. It adds the tag `gw-called` once, posts "First call made" to Slack, and moves the card to Attempted unless the contact is already contacted or booked. Published Dec 2.
 - **P2 Contacted.** Triggers: Call Details, outgoing, status completed (there is no duration filter), or Customer replied, with tag `giveaway-entrant`. It adds the tag `gw-contacted` and moves the card to Contacted unless the contact is booked. Published Dec 2.
-- **P3 Interview outcome.** Three Appointment status triggers (showed, no-show, cancelled) feed one branch. Showed adds `interviewed` and moves to Interviewed. No-show removes `interview-booked`, adds `interview-no-show`, moves to Contacted, posts a Slack note and sends one "pick a new time" email. Cancelled removes the tag and moves to Entered. Guards stop it from pulling back a card that has already moved on. Final review Dec 2: check the folder for Draft or Published.
-- **C1 3-minute call alarm.** On entry it waits 3 minutes. If the contact has neither `gw-called` nor `interview-booked`, it posts a miss to the sales channel naming the main for that hour. Built and kept in Draft until P1 is seen catching a real call.
+- **P3 Interview outcome.** Three Appointment status triggers (showed, no-show, cancelled) feed one branch. Showed adds `interviewed` and moves to Interviewed. No-show removes `interview-booked`, adds `interview-no-show`, moves to Contacted, posts a Slack note and sends one "pick a new time" email. Cancelled removes the tag and moves to Entered. Guards stop it from pulling back a card that has already moved on. Both the No-show and Cancelled branches now start with "Remove from workflow: S1", so the show reminders stop. That action preselects the current workflow (P3): remove that chip and keep only S1.
+- **S1 Interview show sequence (email + SMS).** Published Dec 2. Trigger: Appointment status is confirmed on the interview calendar (same shape as D), re-entry allowed. Wait 2 minutes, then the confirmation email ("Your interview with me is set, {first name}"); 24 hours before: SMS + email ("Tomorrow: your interview for the 90-day lead engine"); 1 hour before: SMS + email ("1 hour: here is my Zoom room"); 5 minutes before: SMS. Every send after the first is guarded by an If/Else on tag `interview-booked`, which P3 removes on no-show and cancel. From name "Camron Johnson, 2URN Marketing", sent from the team sending subdomain, signed Camron Johnson, Founder and CEO. The Zoom room is Camron's personal Zoom room (the link on the interview calendar's appointments); never put the link in this repo. The wording is in `sequence-email-sms.md` if a section exists there; otherwise the workflow itself is the source.
+- **C1 3-minute call alarm.** On entry it waits 3 minutes. If the contact has neither `gw-called` nor `interview-booked`, it posts a miss to the sales channel naming the main for that hour. Built and still in Draft as of Dec 2, kept there until P1 is seen catching a real call.
 - **T1 "2URN: Call transcript to contact note".** Trigger: Transcript generated (Type must be set, to Calls). It adds the transcript as a contact note. Final review Dec 2.
 
-Not built yet: B (second place), C (grand prize), E (not a fit), G (third place), H (nominee declined), the second-place and third-place claim pages, and the two pinned texts.
+The show sequence is built (S1). Not built yet: B (second place), C (grand prize), E (not a fit), G (third place), H (nominee declined), the second-place and third-place claim pages, and the two pinned texts.
 
 **Builder facts worth keeping.**
 - The Appointment status filter takes one status per trigger, so P3 has three triggers.
+- "Remove from workflow" preselects the workflow you are in. Remove that chip and pick the target workflow only.
+
+**Catching up bookings made before S1 existed.** The five people who booked before S1 was published were loaded by hand from each contact's conversation with scheduled messages: the confirmation sent at once, the reminders scheduled. Gotchas:
+- The Send Later date field shows a date but it must be explicitly picked and confirmed, or the message schedules a day late.
+- The Send Later dialog time zone is the contact's, not the account's. Check the time against Central.
+- The email composer resets From to a default address every time. Set it to the team sending address on every email.
+- Click the body and wait a second before typing, or the first line is lost.
+- Messages scheduled by hand are not tied to S1, so cancelling or rescheduling one of those contacts means deleting their scheduled messages by hand.
+
+**Still open (Dec 2).**
+- S1 reschedule behaviour and the appointment time merge field are untested. Test both with an internal contact before relying on them.
+- Workflow C1 is still a draft (above).
+- Set a Dedicated Header for the team sending domain in Email Services, for deliverability.
 - In If/Else, a tag "Includes" condition with several tags means all of them. For "any of them", use separate OR segments.
 - Inserting an If/Else above existing steps moves those steps under its first branch. Check the canvas afterward.
 - The Slack editor strips a complete bold pair when it is pasted whole. Type the closing asterisk last, after the text is in place.
