@@ -1,0 +1,395 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lifetime Giveaway Program | 2URN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
+<script>
+  /* =========== 2URN LIFETIME GIVEAWAY CONFIG: edit these, nothing else =========== */
+  window.LG_CONFIG = {
+    /* Inbound Webhook URL of the workflow that takes these applications (GoHighLevel: Automation, the workflow's trigger).
+       Leave "" for preview mode: the page shows its success state, logs the payload to the console and sends nothing. */
+    webhook: "",
+    /* Where people go after the application is sent. */
+    thankYouUrl: "/lifetime-entered",
+    /* Contact source and tag sent with every application. */
+    source: "lifetime-giveaway-sales-calls",
+    tag: "Didn't Close Lifetime Giveaway"
+  };
+</script>
+<style>
+[hidden]{display:none !important}
+html, body { width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important; overflow-x:hidden; }
+body { background:#fff; }
+.band { position:relative; width:100vw; left:50%; right:50%; margin-left:-50vw !important; margin-right:-50vw !important; max-width:none !important; }
+:root{ --ink:#0B0B0C; --ink-2:#16161A; --paper:#FFFFFF; --paper-2:#F7F6F3; --muted:#6E6E75; --muted-2:#93939B;
+  --line:rgba(11,11,12,.11); --red:#FF2D2D; --red-deep:#D91B1B; --green:#12A45C; --green-deep:#0B7A43; --r:16px; --pad:clamp(20px,5vw,56px);
+  --body:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.lg *{box-sizing:border-box}
+.lg{font-family:var(--body);color:var(--ink);line-height:1.55;font-size:16px;background:var(--paper);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.lg h1,.lg h2,.lg h3{font-family:var(--body);font-weight:900;letter-spacing:-.04em;line-height:1;margin:0;text-wrap:balance}
+.lg p{margin:0}
+.in{max-width:1160px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.bar{background:var(--ink);color:var(--muted-2);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar .in{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;padding-block:14px}
+.bar b{color:#fff}
+.bar .wm{font-size:16px;font-weight:500;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.bar .wm b{font-weight:900}
+.bar .rt{white-space:nowrap}
+.hero{background:var(--ink);color:#fff;padding-block:clamp(18px,3vw,44px) clamp(24px,4vw,56px)}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3.4rem);line-height:1.06;overflow-wrap:anywhere}
+.hero h1 em{color:#fff;font-style:normal;font-weight:900;background:var(--red);padding:.02em .16em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{color:#C9C9CF;font-size:1.05rem;margin-top:12px;max-width:34rem}
+.hero .pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;max-width:34rem}
+.hero .pts li{display:flex;gap:12px;align-items:flex-start;color:#fff;font-weight:600;font-size:.98rem;line-height:1.35}
+.hero .pts li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-top:1px}
+.hero .pts li i svg{width:12px;height:12px}
+/* card */
+.card{background:var(--paper);color:var(--ink);padding:clamp(16px,2.2vw,26px);border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.35);position:relative;min-height:280px}
+.pg-r{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px}
+.pg-t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bk{font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;visibility:hidden}
+.bk.on{visibility:visible}
+.pg-b{height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.pg-b i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .3s}
+.step{display:none;margin-top:14px}
+.step.on{display:block;animation:fadein .25s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step h2{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.1;margin-bottom:4px}
+.step .hint{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.f{display:grid;gap:12px}
+.f.two{grid-template-columns:1fr 1fr}
+.f>*{min-width:0}
+.lg label{font-size:13px;font-weight:600;color:var(--ink);display:grid;gap:6px;min-width:0}
+.lg input[type=text],.lg input[type=tel],.lg input[type=email],.lg input[type=number],.lg input[type=url]{font:inherit;font-size:16px;padding:10px 12px;min-height:48px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;border-radius:12px;min-width:0;-webkit-appearance:none;appearance:none}
+.lg input[type=number]{-moz-appearance:textfield}
+.lg input[type=number]::-webkit-outer-spin-button,.lg input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.lg input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.lg input.bad{border-color:var(--red-deep)}
+.lg :is(input,button,label){touch-action:manipulation}
+.err{display:none;color:var(--red-deep);font-size:.85rem;font-weight:600;margin-top:2px}
+.err.show{display:block}
+.fld .err{margin-top:0}
+.ch{display:grid;gap:8px}
+.ch.cols{grid-template-columns:1fr 1fr}
+.ch label{position:relative;display:block}
+.lg .ch input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer;border:0}
+.ch span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font-size:.98rem;font-weight:700;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.ch input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.ch input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.note-line{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:.93rem;font-weight:600;color:var(--ink);display:none}
+.note-line.show{display:block}
+.cta{font-family:var(--body);font-weight:700;font-size:1.12rem;background:var(--red);color:#fff;border:0;padding:15px 22px;cursor:pointer;width:100%;border-radius:var(--r);margin-top:16px;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:background .2s,transform .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+@media(hover:hover){.cta:hover{background:var(--red-deep);transform:translateY(-1px)}}
+.cta:active{background:var(--red-deep);transform:scale(.99)}
+.cta[disabled]{opacity:.7;cursor:wait;transform:none}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite;display:none}
+.cta.load .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fine{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.4}
+/* success */
+.done{display:none;text-align:center;padding:10px 0 4px}
+.card.ok .pg,.card.ok form{display:none}
+.card.ok .done{display:block;animation:fadein .3s}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:6px auto 16px}
+.done .tick svg{width:30px;height:30px}
+.done h2{font-size:clamp(1.6rem,3vw,2rem);margin-bottom:10px}
+.done p{color:var(--muted);font-size:1rem;max-width:26rem;margin:0 auto}
+.done p+p{margin-top:10px}
+.done p b{color:var(--ink)}
+/* below the fold */
+.sec{padding-block:clamp(40px,6vw,80px)}
+.sec h2{font-size:clamp(1.7rem,3.8vw,2.6rem);margin-bottom:22px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.box{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.box .n{font-size:2rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.box h3{font-size:1.15rem;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.box p{font-size:.95rem;color:var(--muted)}
+.foot{background:var(--ink);color:var(--muted-2);font-size:.8rem;padding-block:22px}
+.foot b{color:#fff}
+@media(max-width:979px){
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .hero .pts{display:none}
+  .hero .sub{font-size:1rem;margin-top:8px}
+  .card{box-shadow:none}
+}
+@media(max-width:520px){
+  .bar{font-size:11px;letter-spacing:.08em}.bar .wm{font-size:15px}.bar .in{padding-block:11px}
+  .bar .rt .tail{display:none}
+  .hero{padding-block:14px 22px}
+  .f.two.keep{grid-template-columns:1fr 1fr}
+  .ch.cols{grid-template-columns:1fr}
+}
+@media(max-width:360px){.f.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.c-section:has(.lg),.c-row:has(.lg),.c-column:has(.lg){padding:0!important;margin:0!important}
+</style>
+
+<div class="lg" id="lg">
+
+<div class="band bar"><div class="in">
+  <span class="wm"><b>2URN</b> MARKETING</span>
+  <span class="rt">Quarterly giveaway<span class="tail"> &middot; roofing companies</span></span>
+</div></div>
+
+<div class="band hero"><div class="in"><div class="hero-grid">
+  <div class="top">
+    <h1>Win 90 days of marketing <em style="white-space:nowrap">done for you.</em></h1>
+    <p class="sub">You spoke with Camron Johnson, our Founder and CEO. Answer a few questions and you are entered automatically in our quarterly giveaway.</p>
+    <ul class="pts">
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Roofing companies only</li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Our panel picks the winners each quarter</li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Camron reviews your answers himself and builds a plan for your market</li>
+    </ul>
+  </div>
+
+  <div class="card" id="card">
+    <div class="pg"><div class="pg-r"><button type="button" class="bk" id="bk">Back</button><span class="pg-t" id="pgt">Step 1 of 9</span></div><div class="pg-b"><i id="pgb"></i></div></div>
+    <form id="lgform" novalidate autocomplete="on">
+
+      <div class="step on" data-step="1">
+        <h2>Let us match you to your call</h2>
+        <p class="hint">Use the same details you gave when we spoke.</p>
+        <div class="f two keep">
+          <div class="fld"><label>First name<input type="text" id="first_name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><p class="err" data-err="first_name">Enter your first name.</p></div>
+          <div class="fld"><label>Last name<input type="text" id="last_name" name="last_name" autocomplete="family-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><p class="err" data-err="last_name">Enter your last name.</p></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2>How do we reach you</h2>
+        <div class="f">
+          <div class="fld"><label>Company name<input type="text" id="company" name="company" autocomplete="organization" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><p class="err" data-err="company">Enter your company name.</p></div>
+          <div class="fld"><label>Mobile phone<input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label><p class="err" data-err="phone">Enter a valid mobile number.</p></div>
+          <div class="fld"><label>Email<input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label><p class="err" data-err="email">Enter a valid email address.</p></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h2>Your service zone</h2>
+        <div class="f">
+          <div class="fld"><label>How big is your service zone, in miles?<input type="number" id="service_zone_miles" inputmode="numeric" min="1" max="500" placeholder="Radius in miles, for example 40" enterkeyhint="next"></label><p class="err" data-err="service_zone_miles">Enter your zone radius in miles, from 1 to 500.</p></div>
+          <div class="fld"><label>What city is the center of your service zone?<input type="text" id="service_zone_center_city" autocomplete="off" autocapitalize="words" placeholder="City and state, for example Dallas, TX" enterkeyhint="next"></label><p class="err" data-err="service_zone_center_city">Enter the city and state.</p></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h2>Your local competition</h2>
+        <p class="hint">We use this to build your competitor breakdown.</p>
+        <div class="f">
+          <div class="fld"><label>Who is your top local competitor?<input type="text" id="top_competitor_1" autocomplete="off" autocapitalize="words" placeholder="Company name" enterkeyhint="next"></label><p class="err" data-err="top_competitor_1">Enter a company name.</p></div>
+          <div class="fld"><label>Who is your second local competitor?<input type="text" id="top_competitor_2" autocomplete="off" autocapitalize="words" placeholder="Company name" enterkeyhint="next"></label><p class="err" data-err="top_competitor_2">Enter a company name.</p></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <h2>If we accepted you, how much could you spend on ads per day?</h2>
+        <div class="ch cols" role="radiogroup" aria-label="Daily ad budget">
+          <label><input type="radio" name="daily_ad_budget" value="$100 a day"><span>$100 a day</span></label>
+          <label><input type="radio" name="daily_ad_budget" value="$200 a day"><span>$200 a day</span></label>
+          <label><input type="radio" name="daily_ad_budget" value="$300 a day"><span>$300 a day</span></label>
+          <label><input type="radio" name="daily_ad_budget" value="$400 or more a day"><span>$400 or more a day</span></label>
+        </div>
+        <p class="err" data-err="daily_ad_budget">Pick one.</p>
+      </div>
+
+      <div class="step" data-step="6">
+        <h2>Where do your leads come from right now?</h2>
+        <p class="hint">Pick every one that applies.</p>
+        <div class="ch cols" id="srcs">
+          <label><input type="checkbox" name="lead_sources" value="Referrals"><span>Referrals</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Door knocking"><span>Door knocking</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Google"><span>Google</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Facebook or Instagram ads"><span>Facebook or Instagram ads</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Lead services"><span>Lead services</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Insurance or storm work"><span>Insurance or storm work</span></label>
+          <label><input type="checkbox" name="lead_sources" value="Other"><span>Other</span></label>
+        </div>
+        <p class="err" data-err="lead_sources">Pick at least one.</p>
+        <div class="f" style="margin-top:12px"><label>Anything else about your lead sources (optional)<input type="text" id="lead_sources_other" autocomplete="off" placeholder="Optional" enterkeyhint="next"></label></div>
+      </div>
+
+      <div class="step" data-step="7">
+        <h2>Your capacity</h2>
+        <div class="f">
+          <div class="fld"><label>How many roof replacements do you do in a typical month now?<input type="number" id="replacements_per_month_now" inputmode="numeric" min="0" max="1000" placeholder="Number per month" enterkeyhint="next"></label><p class="err" data-err="replacements_per_month_now">Enter a number, 0 or more.</p></div>
+          <div class="fld"><label>How many roof replacements a month could you realistically handle?<input type="number" id="replacements_per_month_capacity" inputmode="numeric" min="1" max="1000" placeholder="Number per month" enterkeyhint="next"></label><p class="err" data-err="replacements_per_month_capacity">Enter a number, 1 or more.</p></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="8">
+        <h2>Do you have a website?</h2>
+        <div class="ch cols" role="radiogroup" aria-label="Website">
+          <label><input type="radio" name="has_website" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="has_website" value="No"><span>No</span></label>
+        </div>
+        <p class="err" data-err="has_website">Pick one.</p>
+        <div class="f" id="webwrap" hidden style="margin-top:12px">
+          <div class="fld"><label>Website link<input type="text" id="website_url" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yourcompany.com" enterkeyhint="next"></label><p class="err" data-err="website_url">Enter your website link.</p></div>
+        </div>
+        <p class="note-line" id="nosite">No problem. We can build you one free. You only cover hosting.</p>
+      </div>
+
+      <div class="step" data-step="9">
+        <h2>Will you make 60 second door knocking pitch video ads?</h2>
+        <p class="hint">With you or a lead rep on camera.</p>
+        <div class="ch" role="radiogroup" aria-label="Video ads">
+          <label><input type="radio" name="video_ads_willing" value="Yes, me on camera"><span>Yes, me on camera</span></label>
+          <label><input type="radio" name="video_ads_willing" value="Yes, a lead rep on camera"><span>Yes, a lead rep on camera</span></label>
+          <label><input type="radio" name="video_ads_willing" value="Not sure yet"><span>Not sure yet</span></label>
+          <label><input type="radio" name="video_ads_willing" value="No"><span>No</span></label>
+        </div>
+        <p class="err" data-err="video_ads_willing">Pick one.</p>
+      </div>
+
+      <button type="submit" class="cta" id="next"><span class="spin" aria-hidden="true"></span><span id="nextt">Next</span></button>
+      <p class="fine" id="fine">About two minutes. Our panel picks the winners each quarter.</p>
+    </form>
+
+    <div class="done" id="done" role="status" aria-live="polite">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h2>You are in</h2>
+      <p>Your application is received and you are entered in our next quarterly giveaway for a chance to win 90 days of marketing fully done for you.</p>
+      <p><b>Camron will review your answers himself</b> and come back with a plan built for your market.</p>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="sec"><div class="in">
+  <h2>What happens after you apply</h2>
+  <div class="three">
+    <div class="box"><div class="n">1</div><h3>You are entered</h3><p>Your application puts you in our next quarterly giveaway automatically. Nothing else to do.</p></div>
+    <div class="box"><div class="n">2</div><h3>Camron reviews your answers</h3><p>He reads them himself and builds a plan for your market, with a competitor breakdown and ad scripts.</p></div>
+    <div class="box"><div class="n">3</div><h3>Our panel picks the winners</h3><p>Our panel picks the winners each quarter. A winner gets 90 days of marketing fully done for them.</p></div>
+  </div>
+</div></div>
+
+<div class="band foot"><div class="in"><b>2URN Marketing</b> &middot; Marketing for roofing companies</div></div>
+
+</div>
+
+<script>
+(function(){
+  var C = window.LG_CONFIG || {};
+  var form=document.getElementById('lgform'), card=document.getElementById('card'), bk=document.getElementById('bk');
+  var pgt=document.getElementById('pgt'), pgb=document.getElementById('pgb'), btn=document.getElementById('next'), btnt=document.getElementById('nextt');
+  var steps=[].slice.call(form.querySelectorAll('.step')), total=steps.length, cur=0, sending=false;
+  var webwrap=document.getElementById('webwrap'), nosite=document.getElementById('nosite');
+  function $(id){ return document.getElementById(id); }
+  function v(id){ return ($(id).value||'').replace(/^\s+|\s+$/g,''); }
+  function radio(name){ var e=form.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
+  function checks(name){ return [].slice.call(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(e){return e.value;}); }
+  function showErr(key,on){
+    var e=form.querySelector('[data-err="'+key+'"]'); if(e) e.classList.toggle('show',!!on);
+    var i=$(key); if(i && i.classList) i.classList.toggle('bad',!!on);
+  }
+  function digits(s){ return String(s||'').replace(/\D/g,''); }
+  function isNum(s,min,max){ return /^\d{1,4}$/.test(s) && +s>=min && +s<=max; }
+  function normUrl(s){ s=s.replace(/\s+/g,''); if(!s) return ''; return /^https?:\/\//i.test(s)?s:'https://'+s; }
+  function validUrl(s){ var u=normUrl(s); return /^https?:\/\/[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(u); }
+  var checkers={
+    1:function(){ var a=[['first_name',!!v('first_name')],['last_name',!!v('last_name')]]; return a; },
+    2:function(){ return [['company',!!v('company')],['phone',digits(v('phone')).length>=10],['email',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))]]; },
+    3:function(){ return [['service_zone_miles',isNum(v('service_zone_miles'),1,500)],['service_zone_center_city',v('service_zone_center_city').length>=2]]; },
+    4:function(){ return [['top_competitor_1',!!v('top_competitor_1')],['top_competitor_2',!!v('top_competitor_2')]]; },
+    5:function(){ return [['daily_ad_budget',!!radio('daily_ad_budget')]]; },
+    6:function(){ return [['lead_sources',checks('lead_sources').length>0]]; },
+    7:function(){ return [['replacements_per_month_now',isNum(v('replacements_per_month_now'),0,1000)],['replacements_per_month_capacity',isNum(v('replacements_per_month_capacity'),1,1000)]]; },
+    8:function(){ var h=radio('has_website'); var r=[['has_website',!!h]]; if(h==='Yes') r.push(['website_url',validUrl(v('website_url'))]); return r; },
+    9:function(){ return [['video_ads_willing',!!radio('video_ads_willing')]]; }
+  };
+  function validate(n){
+    var res=checkers[n](), ok=true, first=null;
+    res.forEach(function(p){ showErr(p[0],!p[1]); if(!p[1]){ ok=false; if(!first) first=p[0]; } });
+    if(!ok){ var el=$(first)||form.querySelector('[data-step="'+n+'"] input'); try{ el&&el.focus&&el.focus(); }catch(e){} }
+    return ok;
+  }
+  function show(i){
+    cur=i;
+    steps.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    pgt.textContent='Step '+(i+1)+' of '+total;
+    pgb.style.width=(((i+1)/total)*100)+'%';
+    bk.classList.toggle('on',i>0);
+    btnt.textContent=(i===total-1)?'Submit my application':'Next';
+    var f=document.getElementById('fine'); f.style.display=(i===0)?'block':'none';
+  }
+  bk.addEventListener('click',function(){ if(cur>0 && !sending) show(cur-1); });
+  /* hide the error as soon as someone fixes the field */
+  form.addEventListener('input',function(e){
+    var t=e.target; var key=t.id||t.name; if(key) showErr(key,false);
+    if(t.name==='has_website'){ var yes=t.value==='Yes'; webwrap.hidden=!yes; nosite.classList.toggle('show',!yes); showErr('website_url',false); if(yes){ try{ $('website_url').focus(); }catch(x){} } }
+  });
+  form.addEventListener('change',function(e){ var t=e.target; if(t.name==='has_website'){ var yes=t.value==='Yes'; webwrap.hidden=!yes; nosite.classList.toggle('show',!yes); } if(t.name) showErr(t.name,false); });
+
+  function answers(){
+    var src=checks('lead_sources'), other=v('lead_sources_other'), has=radio('has_website');
+    var ph=digits(v('phone'));
+    var p={
+      first_name:v('first_name'), last_name:v('last_name'), company:v('company'),
+      phone:v('phone'), phone_e164:'+1'+ph.slice(-10), email:v('email').toLowerCase(),
+      service_zone_miles:v('service_zone_miles'), service_zone_center_city:v('service_zone_center_city'),
+      top_competitor_1:v('top_competitor_1'), top_competitor_2:v('top_competitor_2'),
+      daily_ad_budget:radio('daily_ad_budget'),
+      lead_sources:src.join(', '), lead_sources_other:other,
+      replacements_per_month_now:v('replacements_per_month_now'), replacements_per_month_capacity:v('replacements_per_month_capacity'),
+      has_website:has, website_url:(has==='Yes'?normUrl(v('website_url')):''),
+      video_ads_willing:radio('video_ads_willing')
+    };
+    var lines=[
+      'Lifetime Giveaway Program application (sales call follow-up)','',
+      'First name: '+p.first_name,
+      'Last name: '+p.last_name,
+      'Company name: '+p.company,
+      'Mobile phone: '+p.phone,
+      'Email: '+p.email,
+      'How big is your service zone, in miles? '+p.service_zone_miles,
+      'What city is the center of your service zone? '+p.service_zone_center_city,
+      'Who is your top local competitor? '+p.top_competitor_1,
+      'Who is your second local competitor? '+p.top_competitor_2,
+      'If we accepted you, how much could you spend on ads per day? '+p.daily_ad_budget,
+      'Where do your leads come from right now? '+p.lead_sources+(other?' (Other detail: '+other+')':''),
+      'How many roof replacements do you do in a typical month now? '+p.replacements_per_month_now,
+      'How many roof replacements a month could you realistically handle? '+p.replacements_per_month_capacity,
+      'Do you have a website? '+(has==='Yes'?'Yes, '+p.website_url:'No'),
+      'Will you make 60 second door knocking pitch video ads, with you or a lead rep on camera? '+p.video_ads_willing
+    ];
+    p.answers_note=lines.join('\n');
+    p.source=C.source||'lifetime-giveaway-sales-calls';
+    p.tag=C.tag||"Didn't Close Lifetime Giveaway";
+    p.page=location.origin+location.pathname;
+    p.submitted_at=new Date().toISOString();
+    return p;
+  }
+  function success(go){
+    card.classList.add('ok');
+    try{ card.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
+    if(go){ setTimeout(function(){ location.href=C.thankYouUrl||'/lifetime-entered'; },1400); }
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sending) return;
+    if(!validate(cur+1)) return;
+    if(cur<total-1){ show(cur+1); return; }
+    for(var n=1;n<=total;n++){ if(!validate(n)){ show(n-1); return; } }
+    sending=true; btn.disabled=true; btn.classList.add('load'); btnt.textContent='Sending'; bk.classList.remove('on');
+    var p=answers();
+    try{ sessionStorage.setItem('lg_entry',JSON.stringify({first:p.first_name})); }catch(x){}
+    if(!C.webhook){
+      try{ console.log('LG payload (preview mode, nothing sent):',p); }catch(x){}
+      setTimeout(function(){ success(false); },700);
+      return;
+    }
+    var body=JSON.stringify(p);
+    var send=function(){ return fetch(C.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); }); };
+    send().catch(function(){ return new Promise(function(res){ setTimeout(res,700); }).then(send); })
+      .then(function(){ success(true); })
+      .catch(function(){
+        /* Never show the visitor a failure: keep a copy in the tab and show the finished success state. */
+        try{ sessionStorage.setItem('lg_pending',body); }catch(x){}
+        try{ console.warn('LG webhook failed, payload kept in this tab',p); }catch(x){}
+        success(false);
+      });
+  });
+  show(0);
+})();
+</script>

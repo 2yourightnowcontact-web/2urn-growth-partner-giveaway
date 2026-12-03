@@ -292,6 +292,12 @@ Then: set result = grand_prize, send the winner SMS, task for Camron to call wit
 3. Cancel every open task for this contact, including "Call nominee".
 4. Never contact them again. If they are nominated again, workflow F step 0 skips them.
 
+**N1. "Nurture" (draft)**: Trigger: tag added `giveaway-nurture`. A 4-day SMS nurture for applicants who did not book. Stops on reply. Sends 8 AM to 5 PM Central, Monday to Saturday. Left as a draft: Camron launches it near the end of next week by publishing it and bulk-adding the tag `giveaway-nurture` to entrants who have neither `interview-booked` nor `interviewed`. Workflow D now removes anyone who books from N1, so they stop getting nurture texts.
+
+**N2. "Nurture reply alert" (published)**: Trigger: customer replies while in N1. Adds tag `giveaway-nurture-replied`, removes the contact from N1, and posts to #2urn-sales-team so Numair or Chris reaches out.
+
+**Show sequence upgrades (live).** Workflow S1 now sends an instant SMS confirmation at booking, and the day-before text asks the contact to reply YES to confirm. Workflow P3 sends a no-show text. Workflows D and P3 no longer require the tag `giveaway-entrant` on their triggers.
+
 ## 5. Calendars
 Two calendars, both 20 minutes: the Introduction Interview calendar (exists, do not create another) and "Free Audit + Website Call" (Calendars → + New).
 
@@ -369,3 +375,29 @@ These are the [DECIDE] items from the spec that touch the build. Leave the marke
 - **Domain.** The funnel is live on **2urnagency.com** (Camron's call, published Nov 25): `https://2urnagency.com/lead-engine` is the landing page. That domain also serves the 2URN roofing website, which already owns `/thank-you`, so this funnel's thank-you step is `/entered` The pages do not depend on it (section 1).
 - **Launch date.** [DECIDE: launch date. With the announcement on Dec 11 a 14-day test fits: a launch on Nov 26 gives a 16-day run; keep Dec 11 or move the announcement again.] The pinned sends in workflow A step 8b stay on Dec 10 and Dec 11.
 - **Signing deadline for second place.** [CHECK: signing deadline] for the engagement agreement that releases the Content Package, the five scripted campaigns and the website (workflow B step 5).
+
+## 10. Lifetime Giveaway Program (Sales Calls) funnel
+A separate funnel, "Lifetime Giveaway Program | 2URN (Sales Calls)", live on 2urnagency.com. It does not change the December Growth Partner Giveaway.
+
+**Purpose.** It is for people Camron met on a sales call who did not close. Their answers feed a competitor breakdown, three scripts (Retail, Insurance and a 60 second door knocking pitch) and an example landing page used as a sales tool.
+
+**Pages.**
+- Application: `https://2urnagency.com/lifetime-giveaway`, a 9-step form with ten questions: service zone in miles, center city, top competitor, second competitor, daily ad budget ($100, $200, $300 or $400 or more), current lead sources, roof replacements per month now, realistic monthly capacity, website (yes plus link, or no), and whether they will make 60 second door knocking pitch video ads with themselves or a lead rep on camera.
+- Thank-you: `https://2urnagency.com/lifetime-entered`. It says they are entered for a chance to win 90 days of marketing fully done for them. There is no booking page.
+
+**Source files.** `funnel/lifetime/apply.html` and `funnel/lifetime/thank-you.html`. The config is `window.LG_CONFIG`. The webhook is left empty in the repo. The live copy with the webhook exists only in the git-ignored `live/lifetime/` folder.
+
+**Workflow "Lifetime Giveaway: Application intake (webhook, no messages)"**, published:
+1. Trigger: Inbound Webhook.
+2. Create contact (first name, last name, email, phone, business name, website).
+3. Add tag `didn't close lifetime giveaway`.
+4. Add note titled "Lifetime Giveaway application (sales call, did not close)" holding every answer.
+5. If/Else: `has_website` is "No" -> add tag `lifetime-no-website` (the list for the free website pitch, where the client pays hosting only).
+
+Answers are stored as one labeled note plus tags, not as custom fields.
+
+**Deliberately left out.** No emails, no texts, no speed to lead alerts, no `giveaway-entrant` tag, and no link to the December Growth Partner Giveaway workflows.
+
+**Tested** end to end with one labeled test application (a contact named "TEST Lifetime-Check"): the contact was created, both tags applied and the note attached. Delete that test contact in GoHighLevel. One bug was fixed during the test: the website link box stayed visible after answering "No", so the page now carries a `[hidden]{display:none !important}` rule.
+
+**How to re-paste a page.** Copy the live copy with a UTF-8 safe pbcopy (`LC_CTYPE=en_US.UTF-8 pbcopy < live/lifetime/<file>`), open the step's Custom Code element, choose Open Code Editor, select all and replace, then Save, then Save the page, then Publish. Prove it with curl for a marker string only the new build has.
