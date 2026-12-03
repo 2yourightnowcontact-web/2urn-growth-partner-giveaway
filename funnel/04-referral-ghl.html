@@ -225,6 +225,7 @@ body { background:#fff; }
 .mcta.inq{display:none!important}
 @media(max-width:979px){
 .card{-webkit-tap-highlight-color:transparent;scroll-margin-top:8px}
+.video{scroll-margin-top:8px}
 .card:not(.step1){min-height:22rem}
 .card:not(.step1) .card-h{display:none}
 .card:not(.step1) .pg{display:block;margin:-6px 0 6px}
@@ -724,7 +725,8 @@ window.gwScroll = function(id, blk){
     if (n>1 && n<5){ try{ var a=document.activeElement; if(a && a!==document.body && a.blur) a.blur(); }catch(e){} }
     if (n===5){ var l=document.getElementById('last'); try{ l.focus({preventScroll:true}); }catch(e){ try{ l.focus(); }catch(e2){} } }
     /* Instant, not smooth: the card changes height at the same moment, and a smooth scroll can land in the wrong place. Same top edge as gwScroll('entry','start'). */
-    try{ document.getElementById('entry').scrollIntoView(true); }catch(e){ try{ window.gwScroll('entry','start'); }catch(e2){} }
+    /* Keep the video on screen above the questions: the video's top edge goes to the top, not the card's. */
+    try{ (document.getElementById('video') || document.getElementById('entry')).scrollIntoView(true); }catch(e){ try{ window.gwScroll('entry','start'); }catch(e2){} }
   }
   /* About 170 ms after a tap, so the selected state is seen first. A newer tap replaces the pending move. */
   function advanceSoon(n){ clearTimeout(pend); var from=stepN; pend=setTimeout(function(){ pend=null; if (stepN===from) goStep(n); },170); }
