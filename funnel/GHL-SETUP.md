@@ -72,6 +72,9 @@ Posted by `01-giveaway-ghl.html` and `04-referral-ghl.html` to workflow A's URL,
 | company | as typed |
 | revenue_12mo | under_1m, 1m_3m, 3m_10m or over_10m (self-reported, context for the call, never disqualifying) |
 | revenue_label | the readable label, for example "$1M to $3M" |
+| owns_roofing, owns_roofing_label | "yes" or "no", and "Yes" or "No" (required answer to "Own a roofing company?") |
+| business_type | what business they run, up to 80 characters; only asked when owns_roofing is "no", otherwise an empty string |
+| lead_gen, lead_gen_label | main lead source today: referrals_only, door_knocking, google_ads, meta_ads, buying_leads or other, and the readable label |
 | ad_attribution | the ad parameter the page was opened with |
 | referred_by | the referrer's code, empty when none or a self-referral |
 | referral_code | first 3 letters of the first name plus first 3 letters of the last name (uppercase, non-letters become X) plus the last 4 digits of the phone |
@@ -81,6 +84,8 @@ Posted by `01-giveaway-ghl.html` and `04-referral-ghl.html` to workflow A's URL,
 | page | the page address without the query string |
 | submitted_at | ISO time |
 | source | "growth-partner-giveaway" |
+
+Phone check: both pages check the mobile number in the browser on blur and on submit (`validPhone`: ten digits after dropping one leading 1, North American numbering rules, and a denylist of numbers that cannot be real such as toll-free and reserved area codes, 555 exchanges and repeated or sequential digits). A number that fails shows "Enter a valid mobile number." and is not sent. It is a format check only; it does not confirm the number is a working mobile line.
 
 Revenue is not a requirement. There is no revenue minimum to enter or to win. The `revenue_12mo` field is self-reported and is there so the setter can prepare for the call. Every applicant is offered the same interview.
 
@@ -106,7 +111,7 @@ Posted by `02-thankyou-ghl.html` to workflow F's URL. The page requires a ticked
 ### What each workflow does first with a payload
 Each of the two workflows starts with the same first action, before any step in section 4:
 1. **Create/Update Contact.** Map `{{inboundWebhookRequest.first_name}}` to First Name, `{{inboundWebhookRequest.last_name}}` to Last Name, `{{inboundWebhookRequest.email}}` to Email (workflow A only: the nomination form collects no email), `{{inboundWebhookRequest.company}}` to Business Name, and `{{inboundWebhookRequest.phone_e164}}` to Phone (both payloads carry it). GoHighLevel matches an existing contact on email or phone, so a nominee who later enters is the same contact.
-2. **Update custom fields.** Workflow A: `Revenue 12mo` from `{{inboundWebhookRequest.revenue_label}}` (as built on Nov 24 it is a single-line field that holds the readable label; the raw key is in the lead note), `ad_attribution`, `referred_by`, `referral_code`, `lead_source`. Workflow F: `nominee_market`, `nominated_by_code`, `nominated_by_name`, `lead_source`.
+2. **Update custom fields.** Workflow A: `Revenue 12mo` from `{{inboundWebhookRequest.revenue_label}}` (as built on Nov 24 it is a single-line field that holds the readable label; the raw key is in the lead note), `Owns Roofing Company` from `{{inboundWebhookRequest.owns_roofing_label}}`, `Business Type` from `{{inboundWebhookRequest.business_type}}`, `Main Lead Source` from `{{inboundWebhookRequest.lead_gen_label}}`, `ad_attribution`, `referred_by`, `referral_code`, `lead_source`. Workflow F: `nominee_market`, `nominated_by_code`, `nominated_by_name`, `lead_source`.
 3. **Add to notes** with `{{inboundWebhookRequest.lead_note}}`. Workflow A also saves `consent_text`, `page` and `submitted_at` in that note or in a second note, so the consent record travels with the contact.
 
 The custom fields named here are created in section 3. Older fields (`trade`, `volume`, `problem`, `city`, `city_state`, `on_camera`, `ad_budget`, `biggest_problem`, `agrees_requirements`, `disqualified`) are not posted by the pages. Leave them unused. If you still want them as contact fields, the setter fills `on_camera` and `ad_budget` by hand after the call.
@@ -151,6 +156,8 @@ Settings → Custom Fields (folder "Giveaway"):
 - `first_nominated_by_code` (text): written once by workflow F step 1, from the first nomination of a roofer who has not entered yet. Nothing overwrites it. The referral bonus check and the link the setter sends both read this field, not `nominated_by_code`.
 
 Entry and nomination fields from section 2 (`revenue_12mo` dropdown "Revenue Last 12 Months" with under_1m, 1m_3m, 3m_10m, over_10m; `ad_attribution`, `referred_by` "Referred By Code", `referral_code`, `lead_source`, `lead_note`, `nominee_market`) are text or dropdown custom fields in the same folder, with exactly those names.
+
+New entry fields (create in folder "Giveaway" and map in workflow A's Create Contact, section 2): `owns_roofing` (text, "Owns Roofing Company", holds Yes or No), `business_type` (text, "Business Type", empty when the answer is Yes) and `lead_gen` (text, "Main Lead Source", holds the readable label). The raw keys and labels are also in the lead note, so a missing mapping loses nothing.
 
 Tags: `giveaway-entrant`, `not-a-fit`, `interview-booked`, `interviewed`, `grand-prize`, `second-place`, `third-place`, `nominated`, `nominee-declined`, `evergreen`, `gw-test` (test contacts only).
 
