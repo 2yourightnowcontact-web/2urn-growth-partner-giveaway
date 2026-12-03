@@ -130,6 +130,14 @@ body { background:#fff; }
 .video{background:#000;aspect-ratio:16/9;width:100%;max-width:100%;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden;display:grid;place-items:center;color:var(--muted-2);font-size:.85rem;text-align:center;padding:12px}
 .video iframe,.video video{width:100%;height:100%;border:0;display:block}
 .video:has(iframe),.video:has(video){padding:0}
+.video{position:relative}
+.gwsound{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;padding:0 12px 9%;margin:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:var(--body)}
+.gwsound-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;line-height:1;box-shadow:0 6px 22px rgba(0,0,0,.45);animation:gwsoundpulse 1.8s ease-in-out infinite}
+.gwsound-pill svg{width:22px;height:22px;flex:none;display:block}
+.gwsound:active .gwsound-pill{background:var(--red-deep)}
+.gwsound:focus-visible .gwsound-pill{outline:3px solid #fff;outline-offset:3px}
+@keyframes gwsoundpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.gwsound-pill{animation:none}}
 
 /* form card */
 .card{background:var(--paper);color:var(--ink);padding:clamp(16px,2vw,22px);border-radius:var(--r)}
@@ -289,9 +297,113 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="hero-grid">
   <div class="vsl">
     <div class="video" id="video">
-      <!-- VSL embed (YouTube). To swap the video run: python3 tools/set-video.py NEW_ID. Keep it 16:9. Never autoplay with sound (iOS blocks it). -->
-      <iframe src="https://www.youtube.com/embed/hHjYK71t1uo?playsinline=1&amp;rel=0" title="Camron's video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- VSL embed (YouTube). To swap the video run: python3 tools/set-video.py NEW_ID. Keep it 16:9. Tries sound autoplay first, falls back to muted plus a tap-for-sound button. -->
+      <iframe src="https://www.youtube.com/embed/hHjYK71t1uo?playsinline=1&amp;rel=0&amp;enablejsapi=1&amp;autoplay=1" title="Camron's video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
+<script>
+/* Sound first: try to autoplay with sound. If the browser blocks that, play muted and show a Tap for sound button. The first touch anywhere also tries to turn sound on, once. If even muted autoplay fails, the overlay goes away and the normal YouTube player is left as is. A video the viewer paused is never restarted. */
+(function(){
+  var box = document.getElementById('video'); if (!box) return;
+  var frame = box.querySelector('iframe'); if (!frame) return;
+  var btn = null, player = null, fell = false, finished = false, t1 = null, t2 = null;
+  var EVS = ['pointerdown','touchend','click','keydown'];
+  try {
+    var src = frame.getAttribute('src') || '';
+    if (src.indexOf('enablejsapi=1') < 0 || src.indexOf('autoplay=1') < 0 || src.indexOf('mute=1') > -1) {
+      var base = src.split('?')[0], q = src.indexOf('?') > -1 ? src.split('?')[1] : '';
+      var keep = q.split('&').filter(function(p){ return p && !/^(enablejsapi|autoplay|mute|playsinline|origin)=/.test(p); });
+      keep.push('enablejsapi=1','autoplay=1','playsinline=1');
+      try { if (/^https?:$/.test(location.protocol)) keep.push('origin=' + encodeURIComponent(location.origin)); } catch(e0){}
+      frame.setAttribute('src', base + '?' + keep.join('&'));
+    }
+  } catch(e){ return; }
+  function playingWithSound(){
+    try { return player && player.getPlayerState() === 1 && !player.isMuted(); } catch(e){ return false; }
+  }
+  function soundOn(){
+    try { player.unMute(); player.setVolume(100); player.seekTo(0, true); player.playVideo(); } catch(e){}
+  }
+  function removeBtn(){
+    if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+    btn = null;
+  }
+  function offAny(){
+    for (var i = 0; i < EVS.length; i++) document.removeEventListener(EVS[i], onAny, true);
+  }
+  function stopAll(){
+    finished = true; clearTimeout(t1); clearTimeout(t2); removeBtn(); offAny();
+  }
+  function showBtn(){
+    if (btn || finished) return;
+    try {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gwsound';
+      btn.setAttribute('aria-label', 'Tap for sound');
+      btn.innerHTML = '<span class="gwsound-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Tap for sound</span></span>';
+      btn.addEventListener('click', function(){ offAny(); soundOn(); removeBtn(); });
+      box.appendChild(btn);
+    } catch(e){ btn = null; }
+  }
+  /* Muted fallback: play muted, show the button, listen once for a first touch anywhere. */
+  function mutedMode(){
+    if (finished || !player) return;
+    try { player.mute(); player.playVideo(); } catch(e){}
+    showBtn();
+    if (btn) for (var i = 0; i < EVS.length; i++) document.addEventListener(EVS[i], onAny, {capture:true, passive:true});
+  }
+  /* First touch anywhere. Never preventDefault, so the form keeps its focus. Tries once. */
+  function onAny(){
+    offAny();
+    if (finished || !btn || !player) return;
+    soundOn(); removeBtn();
+    setTimeout(function(){
+      if (finished || playingWithSound()) return;
+      /* Browser refused (gesture was outside the player): back to muted, direct tap on the video still works. */
+      try { player.mute(); player.playVideo(); } catch(e){}
+      showBtn();
+    }, 400);
+  }
+  t1 = setTimeout(function(){
+    if (finished) return;
+    if (playingWithSound()) { stopAll(); return; }
+    fell = true; mutedMode();
+  }, 1500);
+  t2 = setTimeout(function(){
+    if (finished) return;
+    var st = -1; try { st = player ? player.getPlayerState() : -1; } catch(e){}
+    if (st !== 1) stopAll();
+  }, 3000);
+  function make(){
+    try {
+      player = new YT.Player(frame, { events: {
+        onReady: function(){
+          if (finished) return;
+          if (fell) { mutedMode(); return; }
+          try { player.unMute(); player.setVolume(100); player.playVideo(); } catch(e){}
+        },
+        onError: function(){ stopAll(); }
+      }});
+      window.gwPlayer = player;
+    } catch(e){ stopAll(); }
+  }
+  if (window.YT && window.YT.Player) { make(); }
+  else {
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      try { if (typeof prev === 'function') prev(); } catch(e){}
+      make();
+    };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.async = true;
+      s.onerror = function(){ stopAll(); };
+      document.head.appendChild(s);
+    }
+  }
+})();
+</script>
   </div>
   <div class="rc">
     <form class="card step1" id="entry" novalidate>
