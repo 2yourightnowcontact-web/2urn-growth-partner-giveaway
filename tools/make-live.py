@@ -16,7 +16,7 @@ git-ignored live-config.json at the repo root (copy tools/live-config.example.js
 claim_calendar may be left "": the kit uses ONE calendar for interviews and second-place claims, so an empty claim_calendar
 uses interview_calendar. third_place_calendar is the separate Free Audit + Website Call calendar and has no fallback.
 
-It copies the six pages to live/ (git-ignored) with those values written into the config objects, asserts that each
+It copies the seven pages to live/ (git-ignored) with those values written into the config objects, asserts that each
 replacement matched exactly once, runs the checks of tools/check-pages.py on the result, and prints each file's size
 and which values are still empty. It never prints a value.
 
@@ -41,7 +41,7 @@ TARGETS = [
     ('05-claim-third-ghl.html', 'GW_CLAIM3', 'bookingUrl', 'third_place_calendar'),
 ] + [(name, 'GW_PREVIEW', 'map', 'preview_pages') for name in (
     '01-giveaway-ghl.html', '02-thankyou-ghl.html', '03-claim-ghl.html',
-    '04-referral-ghl.html', '05-claim-third-ghl.html', '06-book-ghl.html')]
+    '04-referral-ghl.html', '05-claim-third-ghl.html', '06-book-ghl.html', '07-rules-ghl.html')]
 KEYS = ['webhook', 'nominate_webhook', 'interview_calendar', 'claim_calendar', 'third_place_calendar', 'preview_pages']
 FALLBACK = {'claim_calendar': 'interview_calendar'}
 

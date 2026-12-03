@@ -21,7 +21,7 @@ Every applicant is offered a 20-minute interview. Right after the form they pick
 **Internal note (do not put on any public page).** Nov 25, 2026: win date moved from Dec 5 to Dec 11 (Camron). Every build instruction, guard, pinned send and runbook time below is on the new date. The workflows already built in the account (A2, A3, see 'Built in the sub-account') still carry the Dec 4/5 values until they are edited there.
 
 ## 1. Funnel and pages
-The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Name: "2URN | Growth Partner Giveaway | Dec 2026". It has six steps, named and pathed exactly as below. Nothing is published and no domain is attached yet. This repo is public: never write the sub-account id, a funnel id, a page id, a webhook URL or the booking link into any repo file.
+The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Name: "2URN | Growth Partner Giveaway | Dec 2026". As of Dec 2, 2026 it has four live steps, named and pathed exactly as below, published on the domain in the Domain paragraph. A fifth step for the Official Rules is being added. The two claim pages are not built in the funnel yet. This repo is public: never write the sub-account id, a funnel id, a page id, a webhook URL or the booking link into any repo file.
 
 | Step name in GoHighLevel | Path | Paste file | Config object |
 |---|---|---|---|
@@ -29,18 +29,32 @@ The funnel already exists in the 2URN Marketing sub-account (created Nov 24). Na
 | 2 Book interview | `/interview` | `06-book-ghl.html` | `window.GW_BOOK` {bookingUrl, thankYouPath, landingPath, announcementAt} |
 | 3 Thank you + referral link | `/entered` | `02-thankyou-ghl.html` | `window.GW_TY` {landingUrl, referUrl, bookPath, announcementAt, nominateWebhook} |
 | 4 Referral landing | `/refer` | `04-referral-ghl.html` | `window.GHL_CONFIG` {webhook, announcementAt, bookPath, defaultAd, landingPath} |
-| 5 Claim: second place | `/claim-second` | `03-claim-ghl.html` | `window.GW_CLAIM` {bookingUrl} |
-| 6 Claim: third place | `/claim-third` | `05-claim-third-ghl.html` | `window.GW_CLAIM3` {bookingUrl} |
+| 5 Official Rules (being added Dec 2) | `/rules` | `07-rules-ghl.html` | none |
+| 6 Claim: second place (not built yet) | `/claim-second` | `03-claim-ghl.html` | `window.GW_CLAIM` {bookingUrl} |
+| 7 Claim: third place (not built yet) | `/claim-third` | `05-claim-third-ghl.html` | `window.GW_CLAIM3` {bookingUrl} |
+
+Live steps today: 1 to 4. Build the claim steps before Dec 11, in the same way, so a winner's claim link opens a real page.
 
 GoHighLevel rejects the step paths `book` and `claim` ("This URL contains a reserved path") and silently renames them (`/book-page`). That is why the booking page is `/interview` and the second-place claim page is `/claim-second`. The file names do not change (03 is still `03-claim-ghl.html`).
 
 The flow: a person applies on `/lead-engine` (or `/refer`), goes straight to `/interview?c=CODE` to pick a time, and when the booking completes the booking page sends them to `/entered?c=CODE&booked=1`, which sells the referral. A "not now" link on `/interview` goes to `/entered?c=CODE`, where a "Pick a time" card brings them back. No calendar redirect is set anywhere: the booking page moves the person on itself.
 
-The Rules page `/rules` is not one of the six steps, and the pages link to that path: add a Rules step with a text element (attorney-approved rules as plain text) when the rules are approved. Privacy and Terms link to the main website's own pages (`https://2urnmarketing.com/privacy` and `https://2urnmarketing.com/terms`), which exist today, so they need no step.
+The Rules page `/rules` is now a step of its own (file `07-rules-ghl.html`, being added on Dec 2), and the pages link to that path. Until the step is published, the link on the other pages has nothing behind it. Privacy and Terms link to the main website's own pages (`https://2urnmarketing.com/privacy` and `https://2urnmarketing.com/terms`), which exist today, so they need no step.
 
 **Domain.** The funnel is live on **2urnagency.com** (Camron's call, published Nov 25): `https://2urnagency.com/lead-engine` is the landing page. That domain also serves the 2URN roofing website, which already owns `/thank-you`, so this funnel's thank-you step is `/entered` Until it is, nothing depends on it: every path in a page is origin-relative, and `GW_TY.landingUrl` and `GW_TY.referUrl` stay "" (the page then builds the links from the address it is on). This sheet and the messages keep `https://2urnagency.com` as the working domain.
 
 **Paste method, every page.** In the step: Blank Section, +, Code, Open Code Editor, paste, Save, then the page's Save. Set the section padding to 0 and the width to full. One Custom Code element per page.
+
+**Publish recipe (how every live page was updated, Dec 2).**
+1. Build with `python3 tools/make-live.py`.
+2. Copy the live file with a UTF-8 safe copy: `LC_CTYPE=en_US.UTF-8 pbcopy < file`.
+3. In the page builder, open the single Code element, then Open Code Editor, select all, paste.
+4. Save in the editor, then the page Save, then Publish.
+5. Verify with curl on the public domain for a marker string that only the new build contains. Do not trust the builder preview alone.
+
+**Page-level tracking code stays empty on steps 2 and 3.** Do not put anything in the builder's code icon, Tracking Code, on `/interview` or `/entered`. A page-load `Lead` or `Schedule` event there made Meta count each applicant twice. It was removed on Dec 2. Events fire from the page code only (see Pixel events).
+
+**Font Awesome clash.** GoHighLevel loads Font Awesome on live pages. Never use a class named `fa` or one that starts with `fa-` in page code, because the library restyles it.
 - Run `python3 tools/check-pages.py` before every paste (it fails on any non-ASCII byte, unbalanced tags or a script error).
 - Paste from `live/` (built by `python3 tools/make-live.py`), never from `funnel/`: the repo files carry no webhook and no booking link, so a page pasted from `funnel/` runs in preview mode and sends nothing.
 - Copy with `LC_CTYPE=en_US.UTF-8 pbcopy < file` or from a UTF-8 editor.
@@ -56,7 +70,7 @@ Two more settings that must line up:
 - Head tracking code: this viewport line, then the Meta pixel: `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
 - Chat widget: None. No element animations on the Custom Code elements.
 
-**Pixel events.** `Lead` on entry (01 and 04). `Schedule` on a completed booking (06). `CompleteRegistration` on the thank-you page (02, once per tab and only with a valid code). Optimise the ads on `Lead`. Nothing carries a qualified or not-a-fit flag, because the form qualifies nobody. Everyone who enters is a Lead.
+**Pixel events.** `Lead` on entry (01 and 04). `Schedule` on a completed booking (06). `CompleteRegistration` on the thank-you page (02, once per tab and only with a valid code). Optimise the ads on `Lead`. Steps 2 and 3 carry no page-level tracking code, so a page view alone sends no event (see the paste method). Nothing carries a qualified or not-a-fit flag, because the form qualifies nobody. Everyone who enters is a Lead.
 
 ## 2. Inbound webhooks
 No GoHighLevel forms are built. GoHighLevel's own form client never sends the flat `forms/submit` body these pages used, so that post failed without any error on the page. The pages post browser JSON to the Inbound Webhook trigger of a workflow instead. Build two workflows with that trigger: A "Giveaway Entry" and F "Nomination" (section 4). Copy each trigger's URL into `live-config.json` (git-ignored; shape in `tools/live-config.example.json`) as `webhook` and `nominate_webhook`, then run `python3 tools/make-live.py`. The repo pages keep `webhook` and `nominateWebhook` as "" (preview mode: the page shows success and sends nothing). Both pages post with `keepalive:true` and `Content-Type: application/json`.
@@ -122,20 +136,50 @@ Two workflows exist and are published: `Giveaway A: Entry intake (webhook, no me
 **Added Nov 25 (capture only, still no messages to contacts).** GoHighLevel matches an entry to an existing contact by phone or email, so an entrant who is already in the CRM does not show up as a new contact (Camron's own test entries landed on a contact from July and looked lost). So every entry now also makes a card:
 - Pipeline `Giveaway` exists with the twelve stages listed in section 3.
 - Workflow A has two more steps after the note: Create or update opportunity (pipeline Giveaway, stage Entered, name = the contact's full name, source "Giveaway Landing Page", duplicates off) and an Internal Notification to Camron (in-app notification, title "New giveaway entry").
-- New workflow `Giveaway D: Interview booked (tag + stage, no messages)`, published: trigger Customer booked appointment, in the Introduction Interview calendar, contact has tag `giveaway-entrant`; it adds the tag `interview-booked` and moves the card to Interview Booked. It is the first step of workflow D in section 4; the Showed, No Show and Cancelled branches are not built.
+- New workflow `Giveaway D: Interview booked (tag + stage, no messages)`, published. Its trigger was rebuilt on Dec 2, see "State as of Dec 2, 2026" below. The Showed, No Show and Cancelled branches now live in workflow P3.
 - Smart list `Giveaway entrants` in Contacts (tag is `giveaway-entrant`, with the Referral Code, Referred By, Revenue 12mo and Submitted At columns).
 Tested live on Nov 25: one labeled test lead entered on `/lead-engine` (card at Entered, notification received), booked on `/interview` (tag added, card moved to Interview Booked), then the test contact was deleted. Entries made before Nov 25 have no card.
 
 **Added later on Nov 25: the setter task, and the entry texts as a draft.**
 - Workflow `Giveaway A2: Setter task (no messages)`, published: trigger tag `giveaway-entrant` added; wait 5 minutes (Camron changed it from 30 on Nov 25: "get numair the task for 5 minutes after they apply and dont book"; held to 9:00 AM to 6:00 PM Central); stop for a mail-in entry or after entries close (the guard reads December and day of month after 11, changed from after 5 on Nov 25 when the win date moved); if the contact has no `interview-booked` tag, Add Task "Call to book interview: entered, did not book", assigned to Numair Adeel (Camron's choice), due the same day. GoHighLevel's Add Task has no due time in hours, only days.
 - Workflow `Giveaway A3: Entry texts (SMS)`, fully built on Nov 25 and moved to the Dec 11 date the same day: settings (account time zone, re-entry off, stop on response on, time window 10:00 AM to 7:00 PM Central, Monday to Saturday); entry-day tags `entered-dec10` and `entered-dec11`; a 5-minute wait (was 10; Camron, Nov 25); the guards (mail-in, no consent, Alaska or Hawaii number, no code, wrong year or month, closed after Dec 11, held to Dec 10 or 11); the booked and not-booked entry texts; then an 18-hour wait and three 1-day waits, each held to 10:00 AM to 6:45 PM Central Monday to Saturday and each followed by a date guard that stops everything from Dec 10 (December and day of month after 9); and the Day 1 to Day 4 texts (Day 1 and Day 3 only for a contact without `interview-booked`). The wording and the rules are in `sequence-email-sms.md` under "SMS rules added Nov 25". A draft workflow enrols nobody, and contacts tagged while it is a draft are not enrolled later. In this builder a node edit needs "Save action" and then the top-right Save.
-- Nov 25: the next-day, Day 2 and Day 3 texts in A3 were replaced with the reworded versions in `sequence-email-sms.md`, and the Day 3 and Day 4 texts say "Winners are picked Dec 11". GoHighLevel's auto save is off for this workflow. First live test (3:48 PM): the not-booked entry text went out with the link run into the word "Reply" (no space after the merge field) and with two opt-out lines, because GoHighLevel adds its own ("Say STOP if you want us to leave you alone.") to a contact's first text. Only the test contact was enrolled; the workflow went back to draft within minutes. Fix: both entry texts now end at the link, with no opt-out line of our own. Retest at 4:14 PM the same day: the not-booked entry text went out at 4:19 PM with a clean link and one opt-out line. A3 has been PUBLISHED since 4:13 PM on Nov 25 (Camron: "Turn on now"); it texts only contacts who get the `giveaway-entrant` tag from then on. Still not built: the two pinned texts (Dec 10 and Dec 11, 10:00 AM CT) and every email.
+- Nov 25: the next-day, Day 2 and Day 3 texts in A3 were replaced with the reworded versions in `sequence-email-sms.md`, and the Day 3 and Day 4 texts say "Winners are picked Dec 11". GoHighLevel's auto save is off for this workflow. First live test (3:48 PM): the not-booked entry text went out with the link run into the word "Reply" (no space after the merge field) and with two opt-out lines, because GoHighLevel adds its own ("Say STOP if you want us to leave you alone.") to a contact's first text. Only the test contact was enrolled; the workflow went back to draft within minutes. Fix: both entry texts now end at the link, with no opt-out line of our own. Retest at 4:14 PM the same day: the not-booked entry text went out at 4:19 PM with a clean link and one opt-out line. A3 has been PUBLISHED since 4:13 PM on Nov 25 (Camron: "Turn on now"); it texts only contacts who get the `giveaway-entrant` tag from then on. As of Dec 2 the entry emails are built (workflow A5). Still not built: the two pinned texts (Dec 10 and Dec 11, 10:00 AM CT).
 - Known gaps in A3: the tag `not-a-fit` does not exist in the account yet, so the Day 1 and Day 3 texts skip only booked contacts (add `OR Tags Includes not-a-fit` to the two "Skip" branches once the tag exists); Day 1 and Day 3 end with one trailing space after the link. The canvas shape was checked against the plan; each node was not reopened one by one, so do that before publishing.
 - All five giveaway workflows (A, A2, A3, D, F) are in the workflow folder `Growth Partner Giveaway (Dec 2026)`.
 - Tested Nov 25: a labeled test lead that did not book got the setter task for Numair 30 minutes after entry (due 2:55 PM for a 2:25 PM entry), then the test contact was deleted. The six texts were sent once by hand to Camron's own phone from his contact record so he could read them; that was not the workflow running.
 - Before A3 is published: the `/rules` page must exist with a real mail-in address (the form's consent line points to it), the A2P campaign in Phone System must cover marketing texts, and Camron approves the wording.
 
-Everything else in sections 3 and 4 is NOT built yet: the other custom fields, the emails, the two pinned texts, the rest of workflow D, and workflows B, C, E, G and H. Workflow F still has no opportunity step (a nominee gets a contact, the tag and the note, but no card at Nominated). Build the rest of A and F by adding steps to these two workflows, so the webhook URLs in `live-config.json` stay the same.
+Still NOT built as of Dec 2: the prize workflows B, C, E, G and H, and the two pinned texts. Workflow F still has no opportunity step (a nominee gets a contact, the tag and the note, but no card at Nominated). Everything that exists today is listed in "State as of Dec 2, 2026" below. Build the rest of A and F by adding steps to these two workflows, so the webhook URLs in `live-config.json` stay the same.
+
+### State as of Dec 2, 2026
+This is what is actually built in the sub-account today. Where it disagrees with an older paragraph above or with the plan in section 4, this list wins. The funnel has four live steps (1 to 4 in section 1). The Official Rules step is being added. The claim steps are not built.
+
+**Landing video.** On `/lead-engine` and `/refer` the video tries to autoplay with sound. If the browser refuses, it falls back to muted autoplay with a "Tap for sound" button, and the sound turns on at the first touch. If autoplay is blocked altogether, the visitor gets a plain player.
+
+**Workflows in the folder "Growth Partner Giveaway (Dec 2026)".**
+- **A Entry intake** (inbound webhook). Create contact maps every payload key, including the three newer ones, `owns_roofing_label`, `business_type` and `lead_gen_label`. Those three are typed by hand as `inboundWebhookRequest` tokens, because the stored sample payload is older than they are. Never re-capture the sample: it would drop the mapping. Published.
+- **A2 Setter task.** A task 5 minutes after entry if the contact has not booked. Published.
+- **A3 Entry texts (SMS).** Published.
+- **A4 New lead alert.** A Slack post to the sales channel with the application answers (including Owns a roofing company, Business type and Main lead source), app alerts and an internal text. Published. The alert always goes to the whole sales team. The person named as the main depends on the hour, Central time: Numair 7 AM to 4 PM, Chris 3 PM to 8 PM, both during the 3 PM to 4 PM overlap.
+- **A5 Entry emails.** Seven plain emails. Published Dec 2.
+- **D Interview booked.** One trigger: Appointment status is confirmed on the interview calendar (Event type Normal), with tag `giveaway-entrant`, re-entry on. It adds the tag `interview-booked`, moves the card to Interview Booked, posts "Interview booked" to Slack (name, company, phone, revenue, time in Central), and sends an app alert and a text to the owner. It catches staff bookings as well as self bookings. Published.
+- **F Nomination intake.** Published.
+- **P1 First call made.** Trigger: Call Details, outgoing, any status. The trigger has no tag filter, so the first step is a guard on tag `giveaway-entrant`. It adds the tag `gw-called` once, posts "First call made" to Slack, and moves the card to Attempted unless the contact is already contacted or booked. Published Dec 2.
+- **P2 Contacted.** Triggers: Call Details, outgoing, status completed (there is no duration filter), or Customer replied, with tag `giveaway-entrant`. It adds the tag `gw-contacted` and moves the card to Contacted unless the contact is booked. Published Dec 2.
+- **P3 Interview outcome.** Three Appointment status triggers (showed, no-show, cancelled) feed one branch. Showed adds `interviewed` and moves to Interviewed. No-show removes `interview-booked`, adds `interview-no-show`, moves to Contacted, posts a Slack note and sends one "pick a new time" email. Cancelled removes the tag and moves to Entered. Guards stop it from pulling back a card that has already moved on. Final review Dec 2: check the folder for Draft or Published.
+- **C1 3-minute call alarm.** On entry it waits 3 minutes. If the contact has neither `gw-called` nor `interview-booked`, it posts a miss to the sales channel naming the main for that hour. Built and kept in Draft until P1 is seen catching a real call.
+- **T1 "2URN: Call transcript to contact note".** Trigger: Transcript generated (Type must be set, to Calls). It adds the transcript as a contact note. Final review Dec 2.
+
+Not built yet: B (second place), C (grand prize), E (not a fit), G (third place), H (nominee declined), the second-place and third-place claim pages, and the two pinned texts.
+
+**Builder facts worth keeping.**
+- The Appointment status filter takes one status per trigger, so P3 has three triggers.
+- In If/Else, a tag "Includes" condition with several tags means all of them. For "any of them", use separate OR segments.
+- Inserting an If/Else above existing steps moves those steps under its first branch. Check the canvas afterward.
+- The Slack editor strips a complete bold pair when it is pasted whole. Type the closing asterisk last, after the text is in place.
+- The "Create or update opportunity" action shows a deprecation notice. It is still the action workflow D uses.
+
+**Fulfillment checklist after any form change.** Submit one test lead per layout (the phone flow and the desktop card). Confirm the contact fields, the answers note, and the Slack alert. Then delete the test contact.
 
 Two things seen during the test: the Inbound Webhook is a premium trigger (GoHighLevel bills a small fee per execution), and GoHighLevel put a default Zip Code on both test contacts that the payload never sent.
 
@@ -157,9 +201,9 @@ Settings → Custom Fields (folder "Giveaway"):
 
 Entry and nomination fields from section 2 (`revenue_12mo` dropdown "Revenue Last 12 Months" with under_1m, 1m_3m, 3m_10m, over_10m; `ad_attribution`, `referred_by` "Referred By Code", `referral_code`, `lead_source`, `lead_note`, `nominee_market`) are text or dropdown custom fields in the same folder, with exactly those names.
 
-New entry fields (create in folder "Giveaway" and map in workflow A's Create Contact, section 2): `owns_roofing` (text, "Owns Roofing Company", holds Yes or No), `business_type` (text, "Business Type", empty when the answer is Yes) and `lead_gen` (text, "Main Lead Source", holds the readable label). The raw keys and labels are also in the lead note, so a missing mapping loses nothing.
+New entry fields (built in folder "Giveaway" as of Dec 2 and mapped in workflow A's Create Contact, section 2). Look-alike fields outside the folder ("Apply: Owns Roofing Company" and "Lead Source") also exist. Do not reuse them: map only the fields in the folder. `owns_roofing` (text, "Owns Roofing Company", holds Yes or No), `business_type` (text, "Business Type", empty when the answer is Yes) and `lead_gen` (text, "Main Lead Source", holds the readable label). The raw keys and labels are also in the lead note, so a missing mapping loses nothing.
 
-Tags: `giveaway-entrant`, `not-a-fit`, `interview-booked`, `interviewed`, `grand-prize`, `second-place`, `third-place`, `nominated`, `nominee-declined`, `evergreen`, `gw-test` (test contacts only).
+Tags in use today: `giveaway-entrant`, `interview-booked`, `gw-called`, `gw-contacted`, `interviewed`, `interview-no-show`, `gw-test` (test contacts). Tags planned for the prize workflows, not yet in use: `not-a-fit`, `grand-prize`, `second-place`, `third-place`, `nominated`, `nominee-declined`, `evergreen`, `gw-test` (test contacts only).
 
 The three prize tags (`grand-prize`, `second-place`, `third-place`) are added by hand, only in the section 6 runbook, only after the panel has decided on Dec 11. No workflow adds them. Nobody wins before Dec 11. In the Settings of workflows B, C and G turn on Allow Re-entry (off by default): the guard in step 0 ends the workflow for a contact tagged by mistake before Dec 11, and without re-entry that contact could not start the workflow again on Dec 11. A contact the guard stopped still carries the tag: remove it as the notification says. GHL does not fire "tag added" for a tag the contact already has.
 
@@ -237,7 +281,7 @@ Then: set result = grand_prize, send the winner SMS, task for Camron to call wit
 ## 5. Calendars
 Two calendars, both 20 minutes: the Introduction Interview calendar (exists, do not create another) and "Free Audit + Website Call" (Calendars → + New).
 
-1. **The Introduction Interview calendar** (exists; its link is in the booking widget's share box, never in this repo). Today its public name in GoHighLevel is "Introduction Call: Win FREE Marketing for 90 Days! ROOFERS ONLY". 20 minutes, interviewer [Camron or named team members], buffer 10 min, availability [set]. It serves the entry interviews (from `/interview`) AND the second-place claim calls (from `/claim-second`, workflow B step 4): ONE calendar. Put its widget link in `live-config.json` as `interview_calendar` (becomes `window.GW_BOOK.bookingUrl` in `06-book-ghl.html`) and as `claim_calendar` (becomes `window.GW_CLAIM.bookingUrl` in `03-claim-ghl.html`). Workflow D triggers on it and workflow B step 4 watches it. Confirmation = the calendar's thank-you message. Do not set the confirmation to redirect: the booking page moves the person on itself, and a redirect would also throw second-place claim bookings onto the entry pages.
+1. **The Introduction Interview calendar** (exists; its link is in the booking widget's share box, never in this repo). Today its public name in GoHighLevel is "Introduction Call: Win FREE Marketing for 90 Days, ROOFERS ONLY" (written here without the name's punctuation mark). 20 minutes, interviewer [Camron or named team members], buffer 10 min, availability [set]. It serves the entry interviews (from `/interview`) AND the second-place claim calls (from `/claim-second`, workflow B step 4): ONE calendar. Put its widget link in `live-config.json` as `interview_calendar` (becomes `window.GW_BOOK.bookingUrl` in `06-book-ghl.html`) and as `claim_calendar` (becomes `window.GW_CLAIM.bookingUrl` in `03-claim-ghl.html`). Workflow D triggers on it and workflow B step 4 watches it. Confirmation = the calendar's thank-you message. Do not set the confirmation to redirect: the booking page moves the person on itself, and a redirect would also throw second-place claim bookings onto the entry pages.
    - Availability: the last bookable start is Dec 11, 2026, 4:40 PM CT, so every booked interview ends by the cutoff (5:00 PM CT, the proposed cutoff in the runbook). Minimum scheduling notice 1 hour. Open enough slots for the expected volume: an entrant who finds no time today usually leaves.
    - Booking form: first name, last name, phone, email only. On an iPhone it must be: tap a day, tap a time, check the filled details, confirm.
    - Notifications to the contact: confirmation email ON, reminder emails 24 hours and 1 hour before ON. Confirmation SMS and reminder SMS OFF (one SMS a day at most; the workflow sends the entry SMS). Working rule: no calendar SMS.
@@ -294,6 +338,7 @@ Our panel picks all three places from the scorecards and the entrant list. Keep 
 - On copies of workflows B and G with the waits shortened to minutes, confirm the +24h and +60h reminders and the +72h email with tag `evergreen` for a contact that books nothing, and that a booking stops them.
 - Workflow A pinned sends: on a copy with the dates moved to today, confirm a contact that entered today skips the pinned send and one that entered earlier gets it. Repeat with a contact that already existed before it entered (for example a nominated test roofer): entering the day after the first pinned date, it must get only the second pinned send. Also, on a copy with Dec 10 moved to tomorrow, enter a contact today and confirm that tomorrow at 10 AM it gets the pinned SMS and email and no "Book your interview" SMS or Day 1 email.
 - Mail-in: create a contact by hand with `lead_source` = "Mail-in Entry", tags `giveaway-entrant` and `gw-test`, and Do Not Disturb for SMS. Confirm it appears in the runbook export, and that tagging it `third-place` sends the email but no SMS.
+- After any form change: submit one test lead per layout (the phone flow and the desktop card), confirm the fields, the answers note and the Slack alert, then delete the test contact.
 - Delete all test contacts before launch.
 
 ## 8. Before shooting the VSL
