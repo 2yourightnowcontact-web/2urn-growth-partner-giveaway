@@ -104,7 +104,7 @@ Skip if the contact already has an interview booked, or is tagged `not-a-fit`.
 ## Day 2: a real face
 
 **SMS**
-> 2URN: Digital door knocking. We can put your face, or your best rep's, at thousands of local doors a day, on homeowners' phones. Rain or snow. Real video, no AI.
+> 2URN: Digital door knocking. We can put your face, or your best rep's, at thousands of local doors a day, on homeowners' phones. Rain or snow.
 
 **Email.** Subject: Why we won't put an AI avatar in your ad
 > Short one.

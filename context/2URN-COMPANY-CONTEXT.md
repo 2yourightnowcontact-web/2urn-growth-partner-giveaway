@@ -28,7 +28,7 @@ Current acquisition play (winter 2026): the **Growth Partner Giveaway**, three p
 
 Owner-operators of roofing companies. The sweet spot is **$1M to $10M** a year in one metro, with no revenue minimum to enter the giveaway. High ticket ($12K to $25K jobs), local, seasonal, burned by at least one agency, tired of the "are you a roofer doing a million a year" hook.
 
-Must-haves: owner or lead rep willing to be on camera (no AI avatars, no stock footage); ad budget of $200 to $1,000 a day ($100 a day is enough for second place in the giveaway); someone on the phone within five minutes of a lead.
+Must-haves: the owner's or a lead rep's own face on the ads (no stock avatars, no stock footage). Filming it themselves is the standard. Decided Dec 4, 2026: if for some reason they cannot produce the videos themselves, 2URN can make an AI version of that same person, their own face and voice, to make the ads, and it counts toward the guarantee's playbook the same as video they shot. Real video is still the first choice. The giveaway's official rules and judging are unchanged: criterion 1 still reads as published `[CHECK: attorney, before any rules wording about AI changes]`; ad budget of $200 to $1,000 a day ($100 a day is enough for second place in the giveaway); someone on the phone within five minutes of a lead.
 
 Weak fits (sales notes, not the `not-a-fit` tag): owner is the only closer, storm chasers with no fixed metro, nobody on the phone, anyone who wants to frame a discount as an insurance deductible. The `not-a-fit` tag means only: will not be on camera, or cannot fund $100 a day in ad spend.
 
