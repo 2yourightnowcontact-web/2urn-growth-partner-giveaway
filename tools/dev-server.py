@@ -29,12 +29,18 @@ ROUTES = {
     '/claim-second': '03-claim-ghl.html',
     '/claim-third': '05-claim-third-ghl.html',
     '/rules': '07-rules-ghl.html',
+    '/lifetime-giveaway': 'lifetime/apply.html',
+    '/lifetime-entered': 'lifetime/thank-you.html',
+    '/roof-aq-demo-page': 'aq/08-roof-aq-ghl.html',
+    '/roof-aq-booking': 'aq/09-roof-aq-booking-ghl.html',
+    '/roof-aq-thank-you': 'aq/10-roof-aq-thankyou-ghl.html',
+    '/disqualified-recovery-page': 'aq/11-roof-aq-prep-ghl.html',
 }
 STUBS = {
     '/privacy': 'Privacy Policy (stub: the real page is a separate GoHighLevel page).',
     '/terms': 'Terms of Service (stub: the real page is a separate GoHighLevel page).',
 }
-SHELL_HEAD = '<!doctype html><html><head><meta charset="utf-8"></head><body>'
+SHELL_HEAD = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">'
 SHELL_FOOT = '</body></html>'
 
 
@@ -66,6 +72,9 @@ def make_handler(folder):
                 if not os.path.isfile(f):
                     return self._send(404, f'{name} is not in {folder}', 'text/plain; charset=utf-8', head)
                 with open(f, encoding='utf-8') as fh:
+                    if urlsplit(self.path).query == 'raw=1':
+                        # the file exactly as it is pasted into GoHighLevel, no preview shell
+                        return self._send(200, fh.read(), 'text/plain; charset=utf-8', head)
                     return self._send(200, SHELL_HEAD + fh.read() + SHELL_FOOT, head=head)
             if path in STUBS:
                 return self._send(200, f'{SHELL_HEAD}<p style="font:16px sans-serif;padding:24px">{STUBS[path]}</p>{SHELL_FOOT}', head=head)

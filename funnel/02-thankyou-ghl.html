@@ -88,6 +88,11 @@ body { background:#fff; }
 .top .pick{border:1px solid rgba(255,255,255,.14);background:var(--ink-2);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;max-width:520px}
 .top .pick p{margin:0 0 12px;color:#fff;font-weight:600}
 .top .pick .btn{width:100%}
+.top .watch{border:1px solid rgba(255,255,255,.14);background:var(--ink-2);border-radius:var(--r);padding:14px;margin:6px 0 24px;max-width:620px}
+.top .watch p.wk{margin:0 0 4px;color:#fff;font-weight:800;font-size:1.08rem;max-width:none}
+.top .watch p.wt{margin:0 0 12px;font-size:.93rem;max-width:none}
+.top .watch .wv{background:#000;aspect-ratio:16/9;width:100%;border-radius:10px;overflow:hidden}
+.top .watch .wv iframe{width:100%;height:100%;border:0;display:block}
 .top a:focus-visible,.top button:focus-visible{outline-color:#fff}
 .sec{padding-block:clamp(36px,6vw,72px);background:var(--paper-2)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,28px);min-width:0}
@@ -174,6 +179,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <a class="btn white" id="pick-btn" href="/interview">Pick a time</a>
   </div>
   <p class="sm" id="small"><span id="name">Your</span> 20-minute interview is booked. The time is in your texts and email.</p>
+  <div class="watch" id="ty-watch">
+    <p class="wk">Watch this before your interview</p>
+    <p class="wt">It is about 7 minutes. Camron walks through the giveaway and how the lead engine works, so the 20 minutes on the call go to your roofing company.</p>
+    <!-- Same video as the landing page. To swap it run: python3 tools/set-video.py NEW_ID -->
+    <div class="wv"><iframe src="https://www.youtube.com/embed/K291Ypm5pQk?playsinline=1&amp;rel=0" title="Camron's video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
   <h1 id="h1">Refer a roofer. If they win, <em>you both win.</em></h1>
   <p class="lead" id="lead">If a roofer you refer wins the grand prize, you win it too: 90 days of Growth Partner free, a $10,000 value, for each of you. They need to be in a different market from yours.</p>
   <div class="acts" id="ty-ref">
@@ -274,7 +285,7 @@ function buildReferLink(base, code, first, company){
   var bookHref=bookPath+(code?('?c='+encodeURIComponent(code)):'');
   if(closed){
     /* After announcementAt: no referral offer, no strip, no steps. */
-    show('flow',false); show('ty-ref',false); show('ty-nom',false); show('ty-noref',false); show('ty-steps',false); show('ty-unbooked',false);
+    show('flow',false); show('ty-ref',false); show('ty-nom',false); show('ty-noref',false); show('ty-steps',false); show('ty-unbooked',false); show('ty-watch',false);
     $('badge').style.display='none';
     $('small').style.display='none';
     $('h1').textContent=booked?'Your call is booked.':'Entries are closed.';

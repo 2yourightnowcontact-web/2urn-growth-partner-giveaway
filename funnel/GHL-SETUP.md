@@ -190,6 +190,7 @@ The show sequence is built (S1). Not built yet: B (second place), C (grand prize
 
 **Still open (Dec 2).**
 - S1 reschedule behaviour and the appointment time merge field are untested. Test both with an internal contact before relying on them.
+- Time zone label (fixed Dec 7). `{{appointment.start_time}}` prints the hour in the contact's own time zone, not the account's, and the workflow time zone setting does not change that. The S1 messages used to print the word "Central" after it, so contacts outside Central got a wrong-labelled hour. The six S1 messages that print the time (confirmation email and text, the video text, the day-before text and email, the one-hour email) now print `{{appointment.timezone}}` after the time instead of a hard-coded zone. Never type a zone name after the appointment time. Not yet confirmed on a real send: read the next live confirmation text and check that the zone prints as a short code.
 - Workflow C1 is still a draft (above).
 - Set a Dedicated Header for the team sending domain in Email Services, for deliverability.
 - In If/Else, a tag "Includes" condition with several tags means all of them. For "any of them", use separate OR segments.
@@ -309,6 +310,8 @@ Settings: re-entry off, stop on response on, send window 8 AM to 5 PM account ti
 **N2. "Nurture reply alert" (published)**: Trigger: customer replies while in N1. Adds tag `giveaway-nurture-replied`, removes the contact from N1, and posts to #2urn-sales-team so Numair or Chris reaches out.
 
 **Q1. "Giveaway Q1: DQ (stage to DQ stops all messages)" (published Dec 3)**: Trigger: Pipeline stage changed, pipeline Giveaway, stage DQ. One action: Remove from Workflow for A3, A5, N1, S1 and A2. It sends nothing. Limit: a message a person already scheduled by hand from a conversation is not cancelled by this; delete it by hand.
+
+**Watch the video before the call (live Dec 7).** The finished VSL (YouTube id `K291Ypm5pQk`, about 7 and a half minutes) replaced the first draft on the landing, referral and lifetime application pages, and the thank-you page (`/entered`) now shows it above the referral offer under "Watch this before your interview". Swap it everywhere with `python3 tools/set-video.py NEW_ID`, then make-live, paste and publish. Messages: workflow S1 has a new step right after the confirmation text, "SMS: Watch the video before the call": "One more thing before our call on {{appointment.start_time}} {{appointment.timezone}}: please watch this 7-minute video first. I walk through the giveaway, so our 20 minutes go to your roofing company. https://youtu.be/K291Ypm5pQk". The S1 confirmation email and the day-before email each carry one line with the same link, and so does the first entry email in workflow A5. People who booked before Dec 7 were already past the new text when it was added.
 
 **Show sequence upgrades (live).** Workflow S1 now sends an instant SMS confirmation at booking, and the day-before text asks the contact to reply YES to confirm. Workflow P3 sends a no-show text. Workflows D and P3 no longer require the tag `giveaway-entrant` on their triggers.
 
